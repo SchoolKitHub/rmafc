@@ -12,7 +12,7 @@
 //   RESEND_SEGMENT_ID   segment every registrant joins so broadcasts reach them
 //                       (default: the main "Summit participants" segment)
 //   BLOB_READ_WRITE_TOKEN  added automatically when you create a Blob store
-//   TERMII_API_KEY, TERMII_SENDER_ID  optional; send an SMS receipt (see lib/sms.js)
+//   TERMII_API_KEY      optional; send an SMS receipt (see lib/sms.js for the sender ID)
 
 import { sendSms, smsConfigured } from '../lib/sms.js';
 
