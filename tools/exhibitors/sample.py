@@ -52,6 +52,16 @@ SAMPLE['sources'] = []
 out = page(SAMPLE, 0)
 out = re.sub(r'<div class="crumbs mono">.*?</div>', '', out, count=1, flags=re.S)
 out = re.sub(r'<nav class="pager">.*?</nav>', '', out, count=1, flags=re.S)
+banner = ('<div class="samplebar"><div class="wrap"><span class="mono" data-zh="示例页面">Sample page</span>'
+          '<p data-zh="卡瓦纳石油天然气有限公司为虚构企业，所有数据均为示例。本页展示您的企业页面效果。">'
+          'Kavana Oil &amp; Gas is a fictional company and every figure here is an example. This page shows what your company page will look like.</p></div></div>')
+out = out.replace('<header class="top">', banner + '\n<header class="top">', 1)
+out = out.replace('</style>', """
+  .samplebar{background:#f0cd86;color:#1a1306}
+  .samplebar .wrap{display:flex;gap:16px;align-items:center;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
+  .samplebar .mono{background:#1a1306;color:#f0cd86;padding:4px 8px}
+  .samplebar p{margin:0;font-size:14.5px;line-height:1.4;flex:1;min-width:240px}
+</style>""", 1)
 assert '{{' not in out
 open(os.path.join(OUT, 'kavana-oil.html'), 'w').write(out)
 print('kavana-oil', len(out))
