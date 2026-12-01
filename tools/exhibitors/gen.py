@@ -135,38 +135,188 @@ COMPANIES = [
            ('Global Energy Monitor: Ace Gas Nigeria FLNG Terminal','https://gem.wiki/Ace_Gas_Nigeria_FLNG_Terminal')]),
 ]
 
-IMAGES = {'alfan-gas': [('/assets/photo-flare-recovery.jpg', 'Gas processing modules', '天然气处理模块'), ('/assets/photo-pipeline.jpg', 'Gas pipeline', '天然气管道')], 'reditto-centrale': [('/assets/photo-lng-terminal.jpg', 'Coastal industrial and storage terminal', '沿海工业及储运码头'), ('/assets/exhibitors/industrial-site.jpg', 'Industrial site under construction', '在建工业场地')], 'hilltop-global': [('/assets/exhibitors/hilltop-alaoma-site.jpg', 'Alaoma field: cleared site', 'Alaoma油田：已清理场地'), ('/assets/exhibitors/hilltop-rig-inspection.jpg', 'Rig inspection for Alaoma', 'Alaoma钻机考察'), ('/assets/exhibitors/hilltop-wellhead.jpg', 'Existing Alaoma wellhead', 'Alaoma现有井口')], 'boj-energy': [('/assets/photo-pipeline.jpg', 'Onshore production facilities', '陆上生产设施'), ('/assets/exhibitors/upstream-crew.jpg', 'Wellsite operations', '井场作业')], 'ace-energy': [('/assets/exhibitors/ace-offshore-lng.jpg', 'Offshore gas production', '海上天然气生产'), ('/assets/exhibitors/ace-flng-render.jpg', 'ACE FLNG design render', 'ACE FLNG设计效果图'), ('/assets/exhibitors/ace-gas-power-plant.jpg', 'Gas-fired power', '燃气发电'), ('/assets/exhibitors/ace-refinery.jpg', 'Refining', '炼油'), ('/assets/exhibitors/ace-field-crew.jpg', 'Field operations', '现场作业')]}
+IMAGES = {'alfan-gas': [('/assets/photo-flare-recovery.jpg', 'Gas processing modules', '天然气处理模块'), ('/assets/photo-pipeline.jpg', 'Gas pipeline', '天然气管道')], 'reditto-centrale': [('/assets/photo-lng-terminal.jpg', 'Coastal industrial and storage terminal', '沿海工业及储运码头'), ('/assets/showcase/gas-plant.jpg', 'Process plant', '工艺装置')], 'hilltop-global': [('/assets/exhibitors/hilltop-alaoma-site.jpg', 'Alaoma field: cleared site', 'Alaoma油田：已清理场地'), ('/assets/exhibitors/hilltop-rig-inspection.jpg', 'Rig inspection for Alaoma', 'Alaoma钻机考察'), ('/assets/exhibitors/hilltop-wellhead.jpg', 'Existing Alaoma wellhead', 'Alaoma现有井口')], 'boj-energy': [('/assets/photo-pipeline.jpg', 'Onshore production facilities', '陆上生产设施'), ('/assets/exhibitors/upstream-crew.jpg', 'Wellsite operations', '井场作业')], 'ace-energy': [('/assets/exhibitors/ace-offshore-lng.jpg', 'Offshore gas production', '海上天然气生产'), ('/assets/exhibitors/ace-flng-render.jpg', 'ACE FLNG design render', 'ACE FLNG设计效果图'), ('/assets/exhibitors/ace-gas-power-plant.jpg', 'Gas-fired power', '燃气发电'), ('/assets/exhibitors/ace-refinery.jpg', 'Refining', '炼油'), ('/assets/exhibitors/ace-field-crew.jpg', 'Field operations', '现场作业')]}
 
-TPL = open(os.path.join(os.path.dirname(__file__), 'page.tpl')).read()
+import math
+sys.path.insert(0, os.path.dirname(__file__))
+from companies2 import COMPANIES2, IMAGES2, RICH, SEGMENTS
+IMAGES.update(IMAGES2)
+ALL = sorted(COMPANIES + COMPANIES2, key=lambda c: RICH[c['slug']]['order'])
+HERE = os.path.dirname(__file__)
+TPL = open(os.path.join(HERE, 'page.tpl')).read()
+FX = open(os.path.join(HERE, 'fx.js')).read()
+GEO = json.load(open(os.path.join(HERE, 'nigeria.json')))
+SHOW = 'exhibitors-showcase'
+
+CHAIN = {'sinopec': ['upstream', 'services'], 'asiko': ['gas'], 'ace-energy': ['upstream', 'gas', 'downstream', 'power'],
+         'hilltop-global': ['upstream', 'services'], 'alfan-gas': ['gas'], 'boj-energy': ['upstream'], 'reditto-centrale': ['downstream'],
+         'seplat-energy': ['upstream', 'gas'], 'aradel-holdings': ['upstream', 'gas', 'downstream'], 'oando-energy': ['upstream', 'gas'],
+         'pan-ocean': ['upstream', 'gas'], 'waltersmith': ['downstream', 'power'], 'platform-petroleum': ['upstream', 'gas'],
+         'green-energy': ['upstream', 'gas'], 'sahara-power': ['power']}
+STAGES = [('upstream', 'Upstream', '上游'), ('gas', 'Gas and midstream', '天然气与中游'), ('downstream', 'Refining and petrochemicals', '炼化与石化'),
+          ('power', 'Power', '电力'), ('services', 'Oilfield services', '油田服务')]
+STATUS = {'exhibitor': ('Exhibitor', '参展企业'), 'featured': ('Featured opportunity', '重点投资机会')}
 
 def li(items):
     return ''.join(f'<li data-zh="{E(z)}">{E(e)}</li>' for e, z in items)
 
-for c in COMPANIES:
-    url = f"{SITE}/{c['slug']}"
-    subj = urllib.parse.quote(f"Meeting request: {c['name']}")
-    body = urllib.parse.quote(f"I would like to meet {c['name']} at the RMAFC Oil & Gas Investment Summit in Beijing.\n\nName:\nOrganisation:\nCountry:\nInterest:\n")
+# ---------- stats ----------
+ZHT = {'8–18° API': 'API度 8–18°', 'Producing': '在产'}
+def zh_stat(d):
+    n, dec, pre, suf = d.get('n'), d.get('dec', 0), d.get('pre', ''), d.get('suf', '')
+    if pre == 'US$' and suf == 'bn': return n * 10, max(dec - 1, 0), '', ' 亿美元'
+    if pre == 'US$' and suf.startswith('m'): return n * 100, 0, '', ' 万美元' + suf[1:]
+    if pre == 'No. ': return n, dec, '第 ', ' 位'
+    if suf == 'k': return n / 10, 0, '', ' 万'
+    if suf == ' MMboe': return n / 100, 2, '', ' 亿桶油当量'
+    if suf == 'bn litres': return n * 10, 0, '', ' 亿升'
+    m = {' yrs': ' 年', '+ yrs': '+ 年', ' MTPA': ' 百万吨/年', ' MMSCFD': ' 百万立方英尺/日', ' MMscfd': ' 百万立方英尺/日', ' MW': ' 兆瓦',
+         ' km²': ' 平方公里', ' km': ' 公里'}
+    return n, dec, pre, m.get(suf, suf)
+
+def stat_html(v, le, lz):
+    if 't' in v:
+        a = f'data-t="{E(v["t"])}" data-zt="{E(ZHT.get(v["t"], v["t"]))}"'
+    else:
+        zn, zd, zp, zs = zh_stat(v)
+        yr = ' data-yr' if (1900 <= v['n'] <= 2100 and not v.get('pre') and not v.get('suf') and float(v['n']).is_integer()) else ''
+        a = (f'data-n="{v["n"]}" data-d="{v.get("dec",0)}" data-p="{E(v.get("pre",""))}" data-s="{E(v.get("suf",""))}" '
+             f'data-zn="{round(zn,4)}" data-zd="{zd}" data-zp="{E(zp)}" data-zs="{E(zs)}"{yr}')
+    return f'<div class="stat"><div class="v" {a}>&nbsp;</div><div class="l" data-zh="{E(lz)}">{E(le)}</div></div>'
+
+# ---------- map ----------
+S, (TX, TY) = GEO['scale'], GEO['translate']
+def proj(lat, lon):
+    return S * math.radians(lon) + TX, -S * math.log(math.tan(math.pi / 4 + math.radians(lat) / 2)) + TY
+# southern Nigeria window
+X0, Y0 = proj(7.75, 2.65); X1, Y1 = proj(3.85, 9.1)
+VB = f'{X0:.1f} {Y0:.1f} {X1-X0:.1f} {Y1-Y0:.1f}'
+CITIES = [('Lagos', '拉各斯', 6.45, 3.4), ('Benin City', '贝宁城', 6.34, 5.62), ('Warri', '瓦里', 5.52, 5.75),
+          ('Port Harcourt', '哈科特港', 4.82, 7.03), ('Owerri', '奥韦里', 5.48, 7.03)]
+def map_svg(pins, label, r=6.5, cls=None):
+    """pins: list of (lat, lon, num). Overlapping pins are pushed apart, with a leader line to the true spot."""
+    cls = cls or {}
+    nb = ''.join(f'<path class="nb" d="{d}"/>' for d in (GEO['neighbours'].values() if isinstance(GEO['neighbours'], dict) else GEO['neighbours']))
+    cities = ''
+    for en, zh, la, lo in CITIES:
+        x, y = proj(la, lo)
+        cities += f'<circle class="cdot" cx="{x:.1f}" cy="{y:.1f}" r="1.6"/><text class="city" x="{x+4:.1f}" y="{y-4:.1f}" data-zh="{zh}">{en}</text>'
+    sx, sy = proj(4.15, 4.2)
+    orig = [proj(la, lo) for la, lo, num in pins]
+    pos = [list(o) for o in orig]
+    gap = 2 * r + 1.5
+    for _ in range(200):
+        moved = False
+        for i in range(len(pos)):
+            for j in range(i + 1, len(pos)):
+                dx, dy = pos[j][0] - pos[i][0], pos[j][1] - pos[i][1]
+                d = math.hypot(dx, dy)
+                if d < gap:
+                    if d < 1e-6: dx, dy, d = 1.0, 0.3, 1.04
+                    push = (gap - d) / 2 / d
+                    pos[i][0] -= dx * push; pos[i][1] -= dy * push; pos[j][0] += dx * push; pos[j][1] += dy * push
+                    moved = True
+        if not moved: break
+    ps = ''
+    for (la, lo, num), (ox, oy), (x, y) in zip(pins, orig, pos):
+        lead = f'<line x1="{ox:.1f}" y1="{oy:.1f}" x2="{x:.1f}" y2="{y:.1f}" stroke="currentColor" stroke-width=".7" opacity=".5"/><circle cx="{ox:.1f}" cy="{oy:.1f}" r="1.4" fill="currentColor"/>' if math.hypot(x - ox, y - oy) > 1 else ''
+        ps += f'<g class="pin {cls.get(num, "")}">{lead}<circle class="r" cx="{x:.1f}" cy="{y:.1f}" r="{r*.75:.1f}"/><circle class="p" cx="{x:.1f}" cy="{y:.1f}" r="{r}"/><text x="{x:.1f}" y="{y+.5:.1f}" style="font-size:{r*1.2:.1f}px">{num}</text></g>'
+    return (f'<svg viewBox="{VB}" role="img" aria-label="{E(label)}"><rect class="sea" x="{X0-50:.0f}" y="{Y0-50:.0f}" width="{X1-X0+100:.0f}" height="{Y1-Y0+100:.0f}"/>'
+            f'{nb}<path class="land" d="{GEO["nigeria"]}"/>{cities}<text class="sealbl" x="{sx:.1f}" y="{sy:.1f}" data-zh="几内亚湾">Gulf of Guinea</text>{ps}</svg>')
+
+def chain_html(slug):
+    on = CHAIN[slug]
+    cells = ''.join(f'<div class="{"on" if k in on else ""}" data-zh="{z}">{e}</div>' for k, e, z in STAGES)
+    return f'<div style="margin-top:30px"><span class="label mono" data-zh="价值链定位">Position in the value chain</span><div class="chain">{cells}</div></div>'
+
+def page(c, idx):
+    slug = c['slug']; R = RICH[slug]; feat = R['status'] == 'featured'
+    st_en, st_zh = STATUS[R['status']]
+    url = f"{SITE}/{slug}"
+    if feat:
+        subj = urllib.parse.quote(f"Enquiry: {c['name']}")
+        body = urllib.parse.quote(f"I am interested in {c['name']} as presented by the RMAFC Oil & Gas Investment Summit.\n\nName:\nOrganisation:\nCountry:\nInterest:\n")
+    else:
+        subj = urllib.parse.quote(f"Meeting request: {c['name']}")
+        body = urllib.parse.quote(f"I would like to meet {c['name']} at the RMAFC Oil & Gas Investment Summit in Beijing.\n\nName:\nOrganisation:\nCountry:\nInterest:\n")
     facts = ''.join(f'<div class="fact"><dt data-zh="{E(lz)}">{E(le)}</dt><dd data-zh="{E(vz)}">{E(ve)}</dd></div>' for le, lz, ve, vz in c['facts'])
     about = ''.join(f'<p data-zh="{E(z)}">{E(e)}</p>' for e, z in c['about'])
+    if feat:
+        about = ('<p class="featnote" data-zh="本页根据公开资料编制，仅供演示之用；该企业尚未确认参会。">Prepared from public sources for presentation. '
+                 'The company has not confirmed participation in the summit.</p>') + about
     docs = ('<div class="docs"><h3 class="mono" data-zh="向秘书处提交的资料">Documents on file with the secretariat</h3><ul>' + li(c['docs']) +
             '</ul><p class="small" data-zh="已注册代表可通过秘书处索取。">Available to registered delegates on request through the secretariat.</p></div>') if c['docs'] else ''
     src = ('<p class="small src"><span data-zh="公开来源：">Public sources:</span> ' + ' · '.join(f'<a href="{E(u)}" target="_blank" rel="noopener">{E(t)}</a>' for t, u in c['sources']) + '</p>') if c['sources'] else ''
-    desc = c['lede'][0]
-    ims = IMAGES[c['slug']]
-    gallery = ''.join(f'<figure><img src="{E(u)}" alt="{E(a)}" loading="{"eager" if i==0 else "lazy"}"><figcaption data-zh="{E(z)}">{E(a)}</figcaption></figure>' for i,(u,a,z) in enumerate(ims))
-    if c.get('own_photos') == 'images':
-        note = ('<p class="illus" data-zh="图片由企业提供。">Images supplied by the company.</p>')
-    elif c.get('own_photos'):
-        note = ('<p class="illus" data-zh="照片由企业提供。">Photographs supplied by the company.</p>')
-    else:
-        note = ('<p class="illus" data-zh="示意图片。企业提供实景照片后将予以替换。">Illustrative images. They will be replaced with the company\'s own photographs once supplied.</p>')
+    files = ('<div class="files">' + ''.join(f'<a href="{E(u)}" target="_blank" rel="noopener" data-zh="↓ {E(z)}">↓ {E(e)}</a>' for e, z, u in R.get('files', [])) + '</div>') if R.get('files') else ''
+    ims = IMAGES[slug]
     grid = 'grid three' if len(ims) == 3 else ('grid many' if len(ims) == 5 else 'grid')
-    out = (TPL.replace('{{NAME}}', E(c['name'])).replace('{{NAME_ZH}}', E(c['zh'])).replace('{{URL}}', url)
-           .replace('{{DESC}}', E(desc)).replace('{{KICKER}}', E(c['kicker'][0])).replace('{{KICKER_ZH}}', E(c['kicker'][1]))
-           .replace('{{LEDE}}', E(c['lede'][0])).replace('{{LEDE_ZH}}', E(c['lede'][1]))
-           .replace('{{FACTS}}', facts).replace('{{ABOUT}}', about).replace('{{SEEKING}}', li(c['seeking']))
-           .replace('{{DOCS}}', docs).replace('{{SOURCES}}', src)
-           .replace('{{MAILTO}}', f'mailto:{MAIL}?subject={subj}&amp;body={body}')
-           .replace('{{GALLERY}}', gallery).replace('{{GALLERYNOTE}}', note).replace('{{GRIDCLASS}}', grid).replace('{{OGIMG}}', SITE + ims[0][0]).replace('{{SLUG}}', c['slug']).replace('{{JSONLD}}', json.dumps({"@context": "https://schema.org", "@type": "Organization", "name": c['name'], "description": desc, "url": url}, ensure_ascii=False)))
+    gallery = ''.join(f'<figure><img src="{E(u)}" alt="{E(a)}" loading="{"eager" if i==0 else "lazy"}"><figcaption data-zh="{E(z)}">{E(a)}</figcaption></figure>' for i, (u, a, z) in enumerate(ims))
+    vids = R.get('videos', [])
+    if vids:
+        gallery, grid = '', 'grid'
+    videos = ('<div class="vids" style="margin-top:0">' + ''.join(f'<figure class="vid" style="margin:0;position:relative"><video controls muted playsinline preload="none" poster="{E(p)}"><source src="{E(v)}" type="video/mp4"></video></figure>' for v, p, a, z in vids) + '</div>') if vids else ''
+    if c.get('own_photos') == 'images':
+        note = '<p class="illus" data-zh="图片由企业提供。">Images supplied by the company.</p>'
+    elif c.get('own_photos') or slug == 'asiko':
+        note = '<p class="illus" data-zh="照片和视频由企业提供。">Photographs and video supplied by the company.</p>' if vids else '<p class="illus" data-zh="照片由企业提供。">Photographs supplied by the company.</p>'
+    else:
+        note = ('<p class="illus" data-zh="示意图片，并非该企业设施实景。">Illustrative images; they do not show the company\'s own facilities.</p>' if feat or slug == 'sinopec' and False else
+                '<p class="illus" data-zh="示意图片。企业提供实景照片后将予以替换。">Illustrative images. They will be replaced with the company\'s own photographs once supplied.</p>')
+        if slug == 'sinopec':
+            note = '<p class="illus" data-zh="部分为示意图片。">Some images are illustrative.</p>'
+    stats = ('<div class="statsband"><div class="wrap">' + ''.join(stat_html(*s) for s in R['stats']) + '</div></div>') if R.get('stats') else ''
+    # where & when
+    locs = R.get('locs', [])
+    tl = R.get('timeline', [])
+    where = ''
+    if locs or tl:
+        left = ''
+        if locs:
+            left = (f'<div class="reveal"><span class="label mono" data-zh="位置">Where</span><h2 data-zh="项目与资产位置">Locations</h2>'
+                    f'<div class="map">{map_svg([(la, lo, i+1) for i, (la, lo, *_r) in enumerate(locs)], c["name"] + " locations")}</div>'
+                    '<ol class="locs">' + ''.join(f'<li><b>{i+1}</b><span data-zh="{E(z)}">{E(e)}</span></li>' for i, (la, lo, e, z) in enumerate(locs)) + '</ol>'
+                    '<p class="small" style="margin-top:10px" data-zh="位置为大致示意。">Approximate locations.</p></div>')
+        right = ''
+        if tl:
+            right = ('<div class="reveal"><span class="label mono" data-zh="时间线">When</span><h2 data-zh="发展历程与里程碑">Track record and milestones</h2><ol class="tl">' +
+                     ''.join(f'<li><span class="y" data-zh="{E({"Next":"下一步"}.get(y, y.replace("Mar ","3月 ").replace("Jun ","6月 ").replace("Oct ","10月 ")))}">{E(y)}</span><span class="t" data-zh="{E(z)}">{E(e)}</span></li>' for y, e, z in tl) + '</ol></div>')
+        where = f'<section><div class="wrap where">{left}{right}</div></section>'
+    # pager
+    n = len(ALL); prv = ALL[(idx - 1) % n]; nxt = ALL[(idx + 1) % n]
+    pager = (f'<nav class="pager"><a data-prev href="/{prv["slug"]}"><small class="mono" data-zh="← 上一家">← Previous</small>{E(prv["name"])}</a>'
+             f'<a class="all mono" href="/{SHOW}" data-zh="全部15家企业">All 15 companies</a>'
+             f'<a class="nx" data-next href="/{nxt["slug"]}"><small class="mono" data-zh="下一家 →">Next →</small>{E(nxt["name"])}</a></nav>')
+    crumbs = (f'<div class="crumbs mono"><a href="/{SHOW}" data-zh="← 企业展示">← Company showcase</a>'
+              f'<span class="pos">{idx+1:02d} / {n}</span></div>')
+    rep = {
+        '{{NAME}}': E(c['name']), '{{NAME_ZH}}': E(c['zh']), '{{URL}}': url, '{{DESC}}': E(c['lede'][0]),
+        '{{STATUS}}': R['status'], '{{STATUS_EN}}': st_en, '{{STATUS_ZH}}': st_zh,
+        '{{KICKER}}': E(c['kicker'][0]), '{{KICKER_ZH}}': E(c['kicker'][1]), '{{LEDE}}': E(c['lede'][0]), '{{LEDE_ZH}}': E(c['lede'][1]),
+        '{{FACTS}}': facts, '{{ABOUT}}': about, '{{SEEKING}}': li(c['seeking']), '{{DOCS}}': docs, '{{SOURCES}}': src, '{{FILES}}': files,
+        '{{CHAIN}}': chain_html(slug), '{{MAILTO}}': f'mailto:{MAIL}?subject={subj}&amp;body={body}',
+        '{{GALLERY}}': gallery, '{{VIDEOS}}': videos, '{{GALLERYNOTE}}': note, '{{GRIDCLASS}}': grid, '{{OGIMG}}': SITE + ims[0][0],
+        '{{HEROBG}}': ims[0][0], '{{STATS}}': stats, '{{WHERE}}': where, '{{PAGER}}': pager, '{{CRUMBS}}': crumbs,
+        '{{SEEKHEAD}}': 'Potential partnership areas' if feat else 'Partners sought', '{{SEEKHEAD_ZH}}': '潜在合作领域' if feat else '寻求的合作伙伴',
+        '{{CTA_EN}}': 'Express interest' if feat else 'Request a meeting', '{{CTA_ZH}}': '表达合作意向' if feat else '预约会谈',
+        '{{CTAH}}': 'Express interest' if feat else 'Meet them in Beijing', '{{CTAH_ZH}}': '表达合作意向' if feat else '在北京会面',
+        '{{CTAP}}': ('Expressions of interest are received by the summit secretariat. Summit: 24–25 February 2027, China World Hotel, Beijing.' if feat else
+                     '24–25 February 2027, China World Hotel, Beijing. Meeting requests are passed on by the summit secretariat.'),
+        '{{CTAP_ZH}}': ('合作意向由峰会秘书处接收。峰会时间地点：2027年2月24–25日，北京中国大饭店。' if feat else '2027年2月24–25日，北京中国大饭店。会谈请求由峰会秘书处转达。'),
+        '{{NOTELEAD}}': ('Information on this page was compiled from public sources for presentation purposes.' if feat else
+                         'Information on this page was provided by the company and, where noted, drawn from public records.'),
+        '{{NOTELEAD_ZH}}': ('本页信息根据公开资料编制，用于演示，' if feat else '本页信息由企业提供，部分来自公开记录，'),
+        '{{SCRIPT}}': FX, '{{SLUG}}': slug,
+        '{{JSONLD}}': json.dumps({"@context": "https://schema.org", "@type": "Organization", "name": c['name'], "description": c['lede'][0], "url": url}, ensure_ascii=False),
+    }
+    out = TPL
+    for k, v in rep.items():
+        out = out.replace(k, v)
+    assert '{{' not in out, (slug, out[out.index('{{'):out.index('{{')+30])
+    return out
+
+for i, c in enumerate(ALL):
+    out = page(c, i)
     open(os.path.join(OUT, c['slug'] + '.html'), 'w').write(out)
-    print(c['slug'], len(out))
+    print(f"{i+1:2d} {c['slug']:20s} {len(out):7d}")
+
+exec(open(os.path.join(HERE, 'showcase.py')).read())

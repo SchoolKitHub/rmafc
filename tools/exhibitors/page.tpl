@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{NAME}} · Exhibitor · RMAFC Oil &amp; Gas Investment Summit</title>
+<title>{{NAME}} · {{STATUS_EN}} · RMAFC Oil &amp; Gas Investment Summit</title>
 <meta name="description" content="{{DESC}}">
 <meta name="robots" content="noindex, nofollow">
 <link rel="canonical" href="{{URL}}">
@@ -91,6 +91,81 @@
   footer{background:#0b1526;color:#a9b4c7;padding:40px 0;font-size:14px}
   footer .row{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
   footer a{color:#fff}
+
+  .hero{position:relative;overflow:hidden;padding:56px 0 52px}
+  .hero .bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.28;transform:scale(1.06);animation:drift 24s ease-in-out infinite alternate}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0b1526 30%,rgba(11,21,38,.55) 100%)}
+  .hero .wrap{position:relative;z-index:1}
+  @keyframes drift{to{transform:scale(1.14) translate(-1.5%,-1%)}}
+  .tag.featured{border-color:#c99a3b;color:#f0cd86}
+  .tag.exhibitor{border-color:#3cbf9c;color:#8fe0c6}
+  .crumbs{display:flex;gap:14px;align-items:center;margin-bottom:22px;color:#8e9ab0;flex-wrap:wrap}
+  .crumbs a{color:#cfd7e3;text-decoration:none;border-bottom:1px solid #3a4760}
+  .crumbs .pos{margin-left:auto}
+  .statsband{background:#0e1b31;color:#f2f4f1;border-top:1px solid #1e2c44}
+  .statsband .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+  .stat{padding:26px 22px;border-left:1px solid #1e2c44}
+  .stat:first-child{border-left:0;padding-left:0}
+  .stat .v{font-family:Oswald,sans-serif;font-size:clamp(30px,3.6vw,44px);font-weight:600;line-height:1;color:#5fd3ab;white-space:nowrap}
+  .stat .l{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#a9b4c7;margin-top:10px;line-height:1.4}
+  .gallery figure{cursor:zoom-in}
+  .gallery figure.vid{cursor:default}
+  .gallery video{display:block;width:100%;aspect-ratio:16/9;background:#000;object-fit:cover}
+  .gallery figure img{transition:transform .6s ease}
+  .gallery figure:hover img{transform:scale(1.04)}
+  .vids{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+  .chain{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:26px 0 0}
+  .chain div{padding:12px 10px;background:var(--surface);border:1px solid var(--line);font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:center;position:relative}
+  .chain div.on{background:var(--accent);border-color:var(--accent);color:#fff}
+  .chain div:not(:last-child)::after{content:"";position:absolute;right:-7px;top:50%;width:10px;height:10px;border-top:1px solid var(--line);border-right:1px solid var(--line);transform:translateY(-50%) rotate(45deg);background:inherit;z-index:1}
+  .chain div.on:not(:last-child)::after{border-color:var(--accent)}
+  .where{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:start}
+  .map{background:var(--surface);border:1px solid var(--line);padding:10px}
+  .map svg{display:block;width:100%;height:auto}
+  .map .land{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1}
+  .map .nb{fill:var(--bg);stroke:var(--line);stroke-width:.8}
+  .map .sea{fill:#dfe9f1}
+  @media (prefers-color-scheme: dark){.map .sea{fill:#0c1a2c}}
+  .map .city{fill:var(--muted);font:500 9px 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase}
+  .map .cdot{fill:var(--muted)}
+  .map .pin circle.p{fill:var(--red);stroke:#fff;stroke-width:1.5}
+  .map .pin circle.r{fill:none;stroke:var(--red);stroke-width:1.2;animation:ping 2.4s ease-out infinite;transform-box:fill-box;transform-origin:center}
+  .map .pin{color:var(--ink)}
+  .stat .v small{font-size:.42em;font-weight:500;letter-spacing:.02em;margin-left:2px}
+  .stat .v small.pre{margin:0 2px 0 0}
+  .map .pin text{fill:#fff;font:700 8px 'IBM Plex Mono',monospace;text-anchor:middle;dominant-baseline:central}
+  @keyframes ping{from{transform:scale(1);opacity:.9}to{transform:scale(3.2);opacity:0}}
+  .map .sealbl{fill:#7b8ba3;font:italic 10px 'Source Sans 3',sans-serif;letter-spacing:.2em;text-transform:uppercase}
+  ol.locs{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
+  ol.locs li{display:flex;gap:10px;align-items:baseline;font-size:15px}
+  ol.locs b{flex:none;width:20px;height:20px;border-radius:50%;background:var(--red);color:#fff;font:700 11px/20px 'IBM Plex Mono',monospace;text-align:center}
+  .tl{list-style:none;margin:0;padding:0;position:relative}
+  .tl::before{content:"";position:absolute;left:62px;top:6px;bottom:6px;width:2px;background:var(--line)}
+  .tl li{display:grid;grid-template-columns:62px 1fr;gap:22px;padding:0 0 18px;position:relative;opacity:0;transform:translateY(10px);transition:all .5s ease}
+  .tl li.in{opacity:1;transform:none}
+  .tl li::before{content:"";position:absolute;left:57px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--surface);border:2px solid var(--accent)}
+  .tl li:last-child::before{background:var(--accent)}
+  .tl .y{font-family:Oswald,sans-serif;font-size:17px;font-weight:600;color:var(--accent);text-align:right;padding-right:8px;line-height:1.3}
+  .tl .t{font-size:15.5px;line-height:1.45}
+  .files{margin-top:24px;display:flex;flex-wrap:wrap;gap:10px}
+  .files a{display:inline-flex;gap:10px;align-items:center;background:var(--ink);color:var(--bg);text-decoration:none;padding:12px 16px;font:600 13px 'IBM Plex Mono',monospace;letter-spacing:.06em}
+  .featnote{border-left:3px solid #c99a3b;background:var(--surface);padding:14px 18px;font-size:14.5px;color:var(--muted);margin:0 0 26px;max-width:80ch}
+  .pager{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:stretch;margin-top:28px}
+  .pager a{display:block;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);padding:16px 18px}
+  .pager a:hover{border-color:var(--accent)}
+  .pager small{display:block;color:var(--muted)}
+  .pager .nx{text-align:right}
+  .pager .all{display:flex;align-items:center;justify-content:center;background:var(--accent-soft)}
+  .reveal{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+  .lb{position:fixed;inset:0;background:rgba(5,10,20,.94);z-index:100;display:none;align-items:center;justify-content:center;flex-direction:column;padding:24px}
+  .lb.open{display:flex}
+  .lb img{max-width:min(1400px,94vw);max-height:80vh;object-fit:contain}
+  .lb p{color:#d7dde7;font:500 12px 'IBM Plex Mono',monospace;letter-spacing:.1em;text-transform:uppercase;margin:14px 0 0}
+  .lb button{position:absolute;background:none;border:1px solid #3a4760;color:#fff;font:500 20px 'IBM Plex Mono',monospace;width:46px;height:46px;cursor:pointer}
+  .lb .x{top:18px;right:18px}.lb .pv{left:18px;top:50%}.lb .nx{right:18px;top:50%}
+  @media (prefers-reduced-motion: reduce){.hero .bg,.map .pin circle.r{animation:none}.reveal,.tl li{opacity:1;transform:none;transition:none}}
+  @media (max-width:860px){.statsband .wrap{grid-template-columns:1fr 1fr}.stat{padding:18px 12px 18px 0;border-left:0;border-top:1px solid #1e2c44}.where{grid-template-columns:1fr;gap:32px}.chain{grid-template-columns:1fr 1fr}.chain div::after{display:none}.vids{grid-template-columns:1fr}.pager{grid-template-columns:1fr 1fr}.pager .all{grid-column:span 2;order:-1}.crumbs .pos{margin-left:0}}
   @media (max-width:860px){.gallery .grid{grid-template-columns:1fr}.gallery .grid.many{grid-template-columns:1fr 1fr}.gallery .grid.many figure:first-child{grid-row:auto;grid-column:span 2}.gallery .grid.many figure:first-child img{aspect-ratio:16/9}.gallery .grid.three figure:first-child{grid-row:auto}.gallery .grid.three figure:first-child img{aspect-ratio:16/9}.wrap{padding:0 18px}.cols{grid-template-columns:1fr;gap:32px}nav.links a.hide-sm{display:none}header.top .wrap{height:auto;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}.fact{grid-template-columns:1fr;gap:2px}}
 </style>
 </head>
@@ -110,22 +185,26 @@
 </header>
 
 <div class="hero">
+  <div class="bg" style="background-image:url('{{HEROBG}}')"></div>
   <div class="wrap">
+    {{CRUMBS}}
     <div class="gov"><img src="/assets/coat-of-arms.png" alt="Coat of Arms of Nigeria"><div><b data-zh="尼日利亚总统府">The Presidency</b><span data-zh="收入调动、分配与财政委员会">Revenue Mobilisation Allocation and Fiscal Commission</span></div></div>
-    <span class="tag mono" data-zh="参展企业 · {{KICKER_ZH}}">Exhibitor · {{KICKER}}</span>
+    <span class="tag mono {{STATUS}}" data-zh="{{STATUS_ZH}} · {{KICKER_ZH}}">{{STATUS_EN}} · {{KICKER}}</span>
     <h1>{{NAME}}</h1>
     <div class="zhname">{{NAME_ZH}}</div>
     <p class="lede" data-zh="{{LEDE_ZH}}">{{LEDE}}</p>
     <div class="actions">
-      <a class="btn" href="{{MAILTO}}" data-zh="预约会谈">Request a meeting</a>
+      <a class="btn" href="{{MAILTO}}" data-zh="{{CTA_ZH}}">{{CTA_EN}}</a>
       <a class="btn ghost" href="/register?category=investor&amp;utm_source=exhibitor-page&amp;utm_medium=web&amp;utm_campaign={{SLUG}}" data-zh="注册参加北京峰会">Register for Beijing</a>
     </div>
   </div>
 </div>
 
+{{STATS}}
 <div class="gallery">
   <div class="wrap">
     <div class="{{GRIDCLASS}}">{{GALLERY}}</div>
+    {{VIDEOS}}
     {{GALLERYNOTE}}
   </div>
 </div>
@@ -137,7 +216,9 @@
       <h2 data-zh="企业与项目">The company and its project</h2>
       {{ABOUT}}
       {{DOCS}}
+      {{FILES}}
       {{SOURCES}}
+      {{CHAIN}}
     </div>
     <div>
       <span class="label mono" data-zh="关键信息">Key facts</span>
@@ -146,10 +227,11 @@
   </div>
 </section>
 
+{{WHERE}}
 <section>
   <div class="wrap">
     <span class="label mono" data-zh="合作需求">Looking for</span>
-    <h2 data-zh="寻求的合作伙伴">Partners sought</h2>
+    <h2 data-zh="{{SEEKHEAD_ZH}}">{{SEEKHEAD}}</h2>
     <ul class="seek">{{SEEKING}}</ul>
   </div>
 </section>
@@ -158,12 +240,13 @@
   <div class="wrap">
     <div class="cta">
       <div>
-        <h2 data-zh="在北京会面">Meet them in Beijing</h2>
-        <p data-zh="2027年2月24–25日，北京中国大饭店。会谈请求由峰会秘书处转达。">24–25 February 2027, China World Hotel, Beijing. Meeting requests are passed on by the summit secretariat.</p>
+        <h2 data-zh="{{CTAH_ZH}}">{{CTAH}}</h2>
+        <p data-zh="{{CTAP_ZH}}">{{CTAP}}</p>
       </div>
-      <a class="btn" href="{{MAILTO}}" data-zh="预约会谈">Request a meeting</a>
+      <a class="btn" href="{{MAILTO}}" data-zh="{{CTA_ZH}}">{{CTA_EN}}</a>
     </div>
-    <p class="note" data-zh="本页信息由企业提供，部分来自公开记录，仅供参考，不构成RMAFC对该企业或项目的认可或背书。投资者应自行开展尽职调查。">Information on this page was provided by the company and, where noted, drawn from public records. It is for information only and is not an endorsement of the company or its project by RMAFC. Investors should carry out their own due diligence.</p>
+    {{PAGER}}
+    <p class="note" data-zh="{{NOTELEAD_ZH}}仅供参考，不构成RMAFC对该企业或项目的认可或背书。投资者应自行开展尽职调查。">{{NOTELEAD}} It is for information only and is not an endorsement of the company or its project by RMAFC. Investors should carry out their own due diligence.</p>
   </div>
 </section>
 
@@ -181,6 +264,7 @@
     document.documentElement.lang=zh?'zh-CN':'en';
     document.querySelectorAll('[data-zh]').forEach(function(el){if(el.__en===undefined)el.__en=el.innerHTML;el.innerHTML=zh?el.getAttribute('data-zh'):el.__en;});
     document.getElementById('lang').textContent=zh?'EN':'中文';
+    if(window.__onLang)window.__onLang(zh);
   }
   document.getElementById('lang').addEventListener('click',function(){
     zh=!zh;try{localStorage.setItem('rmafc-lang',zh?'zh':'en');}catch(e){}
@@ -188,6 +272,7 @@
     render();
   });
   document.querySelectorAll('a[href^="mailto:"]').forEach(function(a){a.addEventListener('click',function(){if(typeof gtag==='function')gtag('event','meeting_request',{exhibitor:'{{SLUG}}'});});});
+  {{SCRIPT}}
   render();
 })();
 </script>
