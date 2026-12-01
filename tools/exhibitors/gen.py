@@ -1,4 +1,4 @@
-import html, json, sys, os, urllib.parse
+import html, json, sys, os, re, urllib.parse
 OUT = sys.argv[1]
 SITE = 'https://www.rmafcinvestmentsummit2026.org'
 MAIL = 'summit@rmafcinvestmentsummit2026.org'
@@ -320,3 +320,4 @@ for i, c in enumerate(ALL):
     print(f"{i+1:2d} {c['slug']:20s} {len(out):7d}")
 
 exec(open(os.path.join(HERE, 'showcase.py')).read())
+exec(open(os.path.join(HERE, 'sample.py')).read())
