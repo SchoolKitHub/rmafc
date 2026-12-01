@@ -55,7 +55,7 @@ Also in this folder:
   robots.txt        lets search engines crawl everything except /api
   sitemap.xml       the six pages, with Chinese (?lang=zh) alternates
   vercel.json       serves /about, /programme, /opportunities, /register, /news
-  assets/og-image.jpg  1200x630 image shown when the link is shared
+  assets/og-summit-2027.jpg  1200x630 image shown when the link is shared
 
 The <head> of index.html carries the page title, description, share tags,
 structured data (Event + Organisation), Google Tag Manager and Hotjar.

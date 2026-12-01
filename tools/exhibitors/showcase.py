@@ -165,7 +165,7 @@ if('IntersectionObserver' in window){var mo=new IntersectionObserver(function(es
 
 shead = (head.replace('{{NAME}} · {{STATUS_EN}} · RMAFC Oil &amp; Gas Investment Summit', 'Company showcase · RMAFC Oil &amp; Gas Investment Summit')
          .replace('{{NAME}}', 'Company showcase').replace('{{DESC}}', 'Fifteen Nigerian oil and gas companies: exhibitors and featured investment opportunities for the RMAFC Oil &amp; Gas Investment Summit, Beijing, 24–25 February 2027.')
-         .replace('{{URL}}', f'{SITE}/{SHOW}').replace('{{OGIMG}}', SITE + '/assets/og-image.jpg')
+         .replace('{{URL}}', f'{SITE}/{SHOW}').replace('{{OGIMG}}', SITE + '/assets/og-summit-2027.jpg')
          .replace('{{JSONLD}}', json.dumps({"@context": "https://schema.org", "@type": "CollectionPage", "name": "Company showcase", "url": f"{SITE}/{SHOW}"})))
 out = shead + css + '</style>\n</head>\n' + hdr.replace('{{SLUG}}', SHOW) + body + foot.replace('{{SCRIPT}}', FX + extra_js).replace('{{SLUG}}', SHOW)
 assert '{{' not in out, out[out.index('{{'):out.index('{{') + 40]
