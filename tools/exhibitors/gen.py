@@ -252,10 +252,12 @@ def page(c, idx):
     grid = 'grid three' if len(ims) == 3 else ('grid many' if len(ims) == 5 else 'grid')
     gallery = ''.join(f'<figure><img src="{E(u)}" alt="{E(a)}" loading="{"eager" if i==0 else "lazy"}"><figcaption data-zh="{E(z)}">{E(a)}</figcaption></figure>' for i, (u, a, z) in enumerate(ims))
     vids = R.get('videos', [])
-    if vids:
+    if vids and not R.get('video_with_gallery'):
         gallery, grid = '', 'grid'
-    videos = ('<div class="vids" style="margin-top:0">' + ''.join(f'<figure class="vid" style="margin:0;position:relative"><video controls muted playsinline preload="none" poster="{E(p)}"><source src="{E(v)}" type="video/mp4"></video></figure>' for v, p, a, z in vids) + '</div>') if vids else ''
-    if c.get('own_photos') == 'images':
+    videos = (f'<div class="vids" style="margin-top:{12 if gallery else 0}px;{"grid-template-columns:1fr" if len(vids)==1 else ""}">' + ''.join(f'<figure class="vid" style="margin:0;position:relative"><video controls muted playsinline preload="none" poster="{E(p)}"><source src="{E(v)}" type="video/mp4"></video></figure>' for v, p, a, z in vids) + '</div>') if vids else ''
+    if c.get('own_photos') == 'none':
+        note = ''
+    elif c.get('own_photos') == 'images':
         note = '<p class="illus" data-zh="图片由企业提供。">Images supplied by the company.</p>'
     elif c.get('own_photos') or slug == 'asiko':
         note = '<p class="illus" data-zh="照片和视频由企业提供。">Photographs and video supplied by the company.</p>' if vids else '<p class="illus" data-zh="照片由企业提供。">Photographs supplied by the company.</p>'
