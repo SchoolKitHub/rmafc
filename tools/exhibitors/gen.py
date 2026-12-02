@@ -252,7 +252,13 @@ def page(c, idx):
     grid = 'grid three' if len(ims) == 3 else ('grid many' if len(ims) == 5 else 'grid')
     gallery = ''.join(f'<figure><img src="{E(u)}" alt="{E(a)}" loading="{"eager" if i==0 else "lazy"}"><figcaption data-zh="{E(z)}">{E(a)}</figcaption></figure>' for i, (u, a, z) in enumerate(ims))
     vids = R.get('videos', [])
-    if vids and not R.get('video_with_gallery'):
+    if vids and R.get('video_with_gallery'):
+        # video takes one thumbnail slot in the photo grid instead of a full-width block
+        v, pst, a, z = vids[0]
+        gallery = ''.join(f'<figure><img src="{E(u)}" alt="{E(al)}" loading="{"eager" if i==0 else "lazy"}"><figcaption data-zh="{E(zz)}">{E(al)}</figcaption></figure>' for i, (u, al, zz) in enumerate(ims[:2]))
+        gallery += f'<figure class="vid"><video controls muted playsinline preload="none" poster="{E(pst)}" style="aspect-ratio:16/9;height:100%"><source src="{E(v)}" type="video/mp4"></video></figure>'
+        grid, vids = 'grid three', []
+    elif vids:
         gallery, grid = '', 'grid'
     videos = (f'<div class="vids" style="margin-top:{12 if gallery else 0}px;{"grid-template-columns:1fr" if len(vids)==1 else ""}">' + ''.join(f'<figure class="vid" style="margin:0;position:relative"><video controls muted playsinline preload="none" poster="{E(p)}"><source src="{E(v)}" type="video/mp4"></video></figure>' for v, p, a, z in vids) + '</div>') if vids else ''
     if c.get('own_photos') == 'none':
