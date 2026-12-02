@@ -256,7 +256,7 @@ def page(c, idx):
         # video takes one thumbnail slot in the photo grid instead of a full-width block
         v, pst, a, z = vids[0]
         gallery = ''.join(f'<figure><img src="{E(u)}" alt="{E(al)}" loading="{"eager" if i==0 else "lazy"}"><figcaption data-zh="{E(zz)}">{E(al)}</figcaption></figure>' for i, (u, al, zz) in enumerate(ims[:2]))
-        gallery += f'<figure class="vid"><video controls muted playsinline preload="none" poster="{E(pst)}" style="aspect-ratio:16/9;height:100%"><source src="{E(v)}" type="video/mp4"></video></figure>'
+        gallery += f'<figure class="vid"><video autoplay muted loop playsinline preload="auto" poster="{E(pst)}" style="aspect-ratio:16/9;height:100%"><source src="{E(v)}" type="video/mp4"></video></figure>'
         grid, vids = 'grid three', []
     elif vids:
         gallery, grid = '', 'grid'
