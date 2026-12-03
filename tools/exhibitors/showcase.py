@@ -109,7 +109,7 @@ body = f"""
     <div class="gov"><img src="/assets/coat-of-arms.png" alt="Coat of Arms of Nigeria"><div><b data-zh="尼日利亚总统府">The Presidency</b><span data-zh="收入调动、分配与财政委员会">Revenue Mobilisation Allocation and Fiscal Commission</span></div></div>
     <span class="tag mono" data-zh="企业展示 · 北京 2027">Company showcase · Beijing 2027</span>
     <h1 data-zh="尼日利亚油气：十五家企业">Nigerian oil and gas: fifteen companies</h1>
-    <p class="lede" data-zh="参展企业及重点投资机会，覆盖上游、天然气与中游、炼化、电力和油田服务，面向2027年2月24–25日在北京举行的RMAFC石油天然气投资峰会。">Exhibitors and featured investment opportunities across upstream, gas and midstream, refining, power and oilfield services, ahead of the RMAFC Oil &amp; Gas Investment Summit in Beijing on 24–25 February 2027.</p>
+    <p class="lede" data-zh="参展企业及重点投资机会，覆盖上游、天然气与中游、炼化、电力和油田服务，面向2027年2月至3月在北京举行的RMAFC石油天然气投资峰会。">Exhibitors and featured investment opportunities across upstream, gas and midstream, refining, power and oilfield services, ahead of the RMAFC Oil &amp; Gas Investment Summit in Beijing in February–March 2027.</p>
     <div class="present"><a class="btn" href="/{first}" data-zh="开始浏览 →">Start the walkthrough →</a><a class="btn ghost" style="color:#f2f4f1" href="#map" data-zh="查看地图">See the map</a></div>
     <div class="counters">
       {stat_html(dict(n=len(ALL)), 'Companies', '家企业')}
@@ -164,7 +164,7 @@ if('IntersectionObserver' in window){var mo=new IntersectionObserver(function(es
 """
 
 shead = (head.replace('{{NAME}} · {{STATUS_EN}} · RMAFC Oil &amp; Gas Investment Summit', 'Company showcase · RMAFC Oil &amp; Gas Investment Summit')
-         .replace('{{NAME}}', 'Company showcase').replace('{{DESC}}', 'Fifteen Nigerian oil and gas companies: exhibitors and featured investment opportunities for the RMAFC Oil &amp; Gas Investment Summit, Beijing, 24–25 February 2027.')
+         .replace('{{NAME}}', 'Company showcase').replace('{{DESC}}', 'Fifteen Nigerian oil and gas companies: exhibitors and featured investment opportunities for the RMAFC Oil &amp; Gas Investment Summit, Beijing, February–March 2027.')
          .replace('{{URL}}', f'{SITE}/{SHOW}').replace('{{OGIMG}}', SITE + '/assets/og-summit-2027.jpg')
          .replace('{{JSONLD}}', json.dumps({"@context": "https://schema.org", "@type": "CollectionPage", "name": "Company showcase", "url": f"{SITE}/{SHOW}"})))
 out = shead + css + '</style>\n</head>\n' + hdr.replace('{{SLUG}}', SHOW) + body + foot.replace('{{SCRIPT}}', FX + extra_js).replace('{{SLUG}}', SHOW)

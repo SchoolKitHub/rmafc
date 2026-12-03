@@ -307,9 +307,9 @@ def page(c, idx):
         '{{SEEKHEAD}}': 'Potential partnership areas' if feat else 'Partners sought', '{{SEEKHEAD_ZH}}': '潜在合作领域' if feat else '寻求的合作伙伴',
         '{{CTA_EN}}': 'Express interest' if feat else 'Request a meeting', '{{CTA_ZH}}': '表达合作意向' if feat else '预约会谈',
         '{{CTAH}}': 'Express interest' if feat else 'Meet them in Beijing', '{{CTAH_ZH}}': '表达合作意向' if feat else '在北京会面',
-        '{{CTAP}}': ('Expressions of interest are received by the summit secretariat. Summit: 24–25 February 2027, China World Hotel, Beijing.' if feat else
-                     '24–25 February 2027, China World Hotel, Beijing. Meeting requests are passed on by the summit secretariat.'),
-        '{{CTAP_ZH}}': ('合作意向由峰会秘书处接收。峰会时间地点：2027年2月24–25日，北京中国大饭店。' if feat else '2027年2月24–25日，北京中国大饭店。会谈请求由峰会秘书处转达。'),
+        '{{CTAP}}': ('Expressions of interest are received by the summit secretariat. Summit: February–March 2027, China World Hotel, Beijing.' if feat else
+                     'February–March 2027, China World Hotel, Beijing. Meeting requests are passed on by the summit secretariat.'),
+        '{{CTAP_ZH}}': ('合作意向由峰会秘书处接收。峰会时间地点：2027年2月至3月，北京中国大饭店。' if feat else '2027年2月至3月，北京中国大饭店。会谈请求由峰会秘书处转达。'),
         '{{NOTELEAD}}': ('Information on this page was compiled from public sources for presentation purposes.' if feat else
                          'Information on this page was provided by the company and, where noted, drawn from public records.'),
         '{{NOTELEAD_ZH}}': ('本页信息根据公开资料编制，用于演示，' if feat else '本页信息由企业提供，部分来自公开记录，'),

@@ -15,7 +15,7 @@ COMPANIES2 = [
          ('Investment interests','投资方向','Oil and gas exploration and development','油气勘探与开发'),
          ('Project location','项目所在地','Nigeria','尼日利亚'),
          ('Group','集团','China Petrochemical Corporation (Sinopec Group), Beijing','中国石油化工集团有限公司（北京）'),
-         ('Meetings','会谈','At the summit, Beijing, 24–25 February 2027','峰会期间，北京，2027年2月24–25日')],
+         ('Meetings','会谈','At the summit, Beijing, February–March 2027','峰会期间，北京，2027年2月至3月')],
   about=[('Sinopec Nigeria is attending the summit to meet Chinese domestic suppliers and subcontractors for its projects in Nigeria. Meetings are arranged through the summit secretariat.',
           '中国石化尼日利亚公司将出席峰会，为其尼日利亚项目对接中国国内供应商和分包商。会谈由峰会秘书处安排。'),
          ('Sinopec Nigeria is part of China Petrochemical Corporation (Sinopec Group), the state-owned energy and chemicals group headquartered in Beijing. The group\'s overseas oilfield services are run by Sinopec International Petroleum Service Corporation, established in 2009, which provides drilling, logging, cementing and oilfield construction services.',

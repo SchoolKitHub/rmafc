@@ -56,7 +56,7 @@ function confirmationHtml(d, ref) {
     </td></tr>
     <tr><td style="padding:30px;">
       <p style="margin:0 0 18px;font-size:17px;line-height:1.6;">Dear ${d.fullName || 'Delegate'},</p>
-      <p style="margin:0 0 18px;font-size:17px;line-height:1.6;">Your registration for the 2026 Oil &amp; Gas Investment Summit, holding 24 and 25 February 2027 in Beijing, has been received by the Revenue Mobilisation Allocation and Fiscal Commission.</p>
+      <p style="margin:0 0 18px;font-size:17px;line-height:1.6;">Your registration for the 2026 Oil &amp; Gas Investment Summit, holding in February–March 2027 in Beijing, has been received by the Revenue Mobilisation Allocation and Fiscal Commission.</p>
       <table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="border-top:1px solid #dcdfd8;margin:0 0 22px;font-family:Helvetica,Arial,sans-serif;font-size:14px;">
         <tr><td style="padding:12px 0 4px;color:#61708c;">Reference</td><td style="padding:12px 0 4px;text-align:right;">${ref}</td></tr>
         <tr><td style="padding:4px 0;color:#61708c;">Category</td><td style="padding:4px 0;text-align:right;">${d.category || '—'}</td></tr>
@@ -207,7 +207,7 @@ export default async function handler(req, res) {
   if (smsConfigured() && d.phone) {
     try {
       const first = String(d.fullName).trim().split(/\s+/)[0];
-      const r = await sendSms(d.phone, `RMAFC Summit: ${first.slice(0, 20)}, your registration is received. Ref ${ref}. Beijing, 24-25 Feb 2027. Info: summit@rmafcinvestmentsummit2026.org`);
+      const r = await sendSms(d.phone, `RMAFC Summit: ${first.slice(0, 20)}, your registration is received. Ref ${ref}. Beijing, Feb–Mar 2027. Info: summit@rmafcinvestmentsummit2026.org`);
       if (!r.ok) console.error('sms failed', r.error);
     } catch (err) {
       console.error('sms failed', err);

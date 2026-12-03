@@ -252,7 +252,7 @@
 
 <footer>
   <div class="wrap row">
-    <div><b style="color:#f2f4f1;font-family:Oswald,sans-serif;letter-spacing:.05em" data-zh="RMAFC 石油天然气投资峰会">RMAFC OIL &amp; GAS INVESTMENT SUMMIT</b><br><span data-zh="2027年2月24–25日 · 北京中国大饭店">24–25 February 2027 · China World Hotel, Beijing</span></div>
+    <div><b style="color:#f2f4f1;font-family:Oswald,sans-serif;letter-spacing:.05em" data-zh="RMAFC 石油天然气投资峰会">RMAFC OIL &amp; GAS INVESTMENT SUMMIT</b><br><span data-zh="2027年2月至3月 · 北京中国大饭店">February–March 2027 · China World Hotel, Beijing</span></div>
     <div><a href="/" data-zh="← 返回峰会首页">← Summit home</a> · <a href="mailto:summit@rmafcinvestmentsummit2026.org">summit@rmafcinvestmentsummit2026.org</a></div>
   </div>
 </footer>
