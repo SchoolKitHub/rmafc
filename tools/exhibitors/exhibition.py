@@ -43,7 +43,7 @@ spec = [('Dimensions', '尺寸', '2 m wide × 2 m deep × 2.5 m high', '宽2米 
 specli = ''.join(f'<li><b data-zh="{E(lz)}">{E(le)}</b><span data-zh="{E(vz)}">{E(ve)}</span></li>' for le, lz, ve, vz in spec)
 subj = urllib.parse.quote('Booth enquiry')
 body_mail = urllib.parse.quote('We would like to reserve a booth at the RMAFC Oil & Gas Investment Summit, China World Hotel, Beijing.\n\nCompany:\nContact name:\nPhone:\nPreferred booth (e.g. A05 or T02):\n')
-mailto = f'mailto:{MAIL}?subject={subj}&amp;body={body_mail}'
+mailto = '/register?category=exhibitor&amp;utm_source=exhibition-page&amp;utm_medium=web&amp;utm_campaign=reserve-booth'
 
 body = f"""
 <div class="xhero">
@@ -91,9 +91,9 @@ body = f"""
     <div class="cta">
       <div>
         <h2 data-zh="预订展位">Reserve your booth</h2>
-        <p data-zh="展位按确认先后分配。请注明首选展位编号，秘书处将与您确认。">Booths are allocated in order of confirmation. Tell us your preferred booth number and the secretariat will confirm availability.</p>
+        <p data-zh="展位按确认先后分配。请以参展商身份注册，秘书处将与您确认展位。">Booths are allocated in order of confirmation. Register as an exhibitor and the secretariat will confirm your booth.</p>
       </div>
-      <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="{mailto}" data-zh="预订展位">Reserve a booth</a><a class="btn ghost" href="/register?category=exhibitor&amp;utm_source=exhibition-page&amp;utm_medium=web" data-zh="注册参会">Register</a></div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="{mailto}" data-zh="预订展位">Reserve a booth</a></div>
     </div>
   </div>
 </section>
