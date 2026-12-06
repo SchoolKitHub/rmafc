@@ -19,7 +19,7 @@ import { sendSms, smsConfigured } from '../lib/sms.js';
 const AIRTABLE_BASE_ID = process.env.AIRTABLE_BASE_ID || 'appoMRpjGyCkdRKob';
 
 const TEXT = {
-  required: 'A full name and a valid email address are required.',
+  required: 'A contact name and a valid email address are required.',
   server: 'Registration could not be saved. Please try again or email the secretariat.'
 };
 
@@ -42,6 +42,8 @@ async function airtableCreate(fields) {
   return r.json();
 }
 
+const escHtml = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
 function confirmationHtml(d, ref) {
   return `<!doctype html><html><body style="margin:0;background:#f4f5f2;padding:28px 16px;font-family:Georgia,'Times New Roman',serif;color:#14203a;">
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;margin:0 auto;background:#ffffff;border:1px solid #dcdfd8;">
@@ -55,12 +57,14 @@ function confirmationHtml(d, ref) {
       <div style="font-family:Helvetica,Arial,sans-serif;font-size:10px;letter-spacing:.16em;color:#a9b4c7;padding-top:6px;">OIL &amp; GAS INVESTMENT &middot; BEIJING</div>
     </td></tr>
     <tr><td style="padding:30px;">
-      <p style="margin:0 0 18px;font-size:17px;line-height:1.6;">Dear ${d.fullName || 'Delegate'},</p>
+      <p style="margin:0 0 18px;font-size:17px;line-height:1.6;">Dear ${escHtml(d.fullName) || 'Delegate'},</p>
       <p style="margin:0 0 18px;font-size:17px;line-height:1.6;">Your registration for the 2026 Oil &amp; Gas Investment Summit, holding in February–March 2027 in Beijing, has been received by the Revenue Mobilisation Allocation and Fiscal Commission.</p>
       <table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="border-top:1px solid #dcdfd8;margin:0 0 22px;font-family:Helvetica,Arial,sans-serif;font-size:14px;">
         <tr><td style="padding:12px 0 4px;color:#61708c;">Reference</td><td style="padding:12px 0 4px;text-align:right;">${ref}</td></tr>
-        <tr><td style="padding:4px 0;color:#61708c;">Category</td><td style="padding:4px 0;text-align:right;">${d.category || '—'}</td></tr>
-        <tr><td style="padding:4px 0;color:#61708c;">Organization</td><td style="padding:4px 0;text-align:right;">${d.company || '—'}</td></tr>
+        <tr><td style="padding:4px 0;color:#61708c;">Category</td><td style="padding:4px 0;text-align:right;">${escHtml(d.category) || '—'}</td></tr>
+        <tr><td style="padding:4px 0;color:#61708c;">Organization</td><td style="padding:4px 0;text-align:right;">${escHtml(d.company) || '—'}</td></tr>
+        <tr><td style="padding:4px 0;color:#61708c;">Taking part as</td><td style="padding:4px 0;text-align:right;">${escHtml(d.participation) || '—'}</td></tr>
+        <tr><td style="padding:4px 0;color:#61708c;">Delegates listed</td><td style="padding:4px 0;text-align:right;">${(d.delegates || []).length}</td></tr>
         <tr><td style="padding:4px 0 12px;color:#61708c;">Documents attached</td><td style="padding:4px 0 12px;text-align:right;">${(d.attachments || []).length}</td></tr>
       </table>
       <p style="margin:0 0 18px;font-size:17px;line-height:1.6;">The secretariat will be in touch with venue, hotel, airport, visa and local travel information, along with programme updates as sessions are confirmed.</p>
@@ -138,6 +142,13 @@ export default async function handler(req, res) {
   }
 
   const ref = reference();
+  const clean = v => String(v == null ? '' : v).trim().slice(0, 2000);
+  // Up to 3 delegates, as on the TopCo registration form: name, position, mobile, email.
+  const delegates = (Array.isArray(d.delegates) ? d.delegates : []).slice(0, 3)
+    .map(x => ({ name: clean(x && x.name), position: clean(x && x.position), mobile: clean(x && x.mobile), email: clean(x && x.email) }))
+    .filter(x => x.name || x.email || x.mobile);
+  const delegateText = delegates
+    .map((x, i) => `${i + 1}. ${[x.name, x.position, x.mobile, x.email].filter(Boolean).join(' · ')}`).join('\n');
   const attachments = Array.isArray(d.attachments) ? d.attachments.slice(0, 20) : [];
 
   const base = {
@@ -161,6 +172,15 @@ export default async function handler(req, res) {
   // is saved without them and they are written into "Other information" instead.
   const extra = {
     'Company address': d.address || '',
+    'Company website': clean(d.website),
+    'Business type': clean(d.businessType),
+    'Main products & services': clean(d.products),
+    'Legal representative': clean(d.legalRep),
+    'Legal representative mobile': clean(d.legalRepMobile),
+    Delegates: delegateText,
+    Participation: clean(d.participation),
+    'Preferred booth': clean(d.booth),
+    'Connect with government': clean(d.govConnect),
     'Fundraise amount': d.fundraise || '',
     'Investible amount': d.investible || '',
     'Project stage': d.stage || '',
@@ -174,7 +194,8 @@ export default async function handler(req, res) {
   try {
     // Drop any column Airtable does not know yet, one at a time, and keep its
     // value in "Other information" so nothing the delegate typed is lost.
-    const cols = { ...extra };
+    // Empty values are left out, so an older field nobody filled in cannot block the save.
+    const cols = Object.fromEntries(Object.entries(extra).filter(([, v]) => v));
     const moved = [];
     for (let attempt = 0; ; attempt++) {
       try {
