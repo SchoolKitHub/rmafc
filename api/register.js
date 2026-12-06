@@ -51,12 +51,12 @@ function confirmationHtml(d, ref) {
       <div style="font-family:Helvetica,Arial,sans-serif;font-size:11px;letter-spacing:.08em;color:#14203a;padding-top:4px;">Revenue Mobilisation Allocation and Fiscal Commission</div>
     </td></tr>
     <tr><td style="background:#0b1526;padding:26px 30px;">
-      <div style="font-family:Helvetica,Arial,sans-serif;font-size:19px;font-weight:700;letter-spacing:.04em;color:#f2f4f1;">RMAFC OIL &amp; GAS SUMMIT</div>
+      <div style="font-family:Helvetica,Arial,sans-serif;font-size:19px;font-weight:700;letter-spacing:.04em;color:#f2f4f1;">RMAFC OIL &amp; GAS INVESTMENT SUMMIT</div>
       <div style="font-family:Helvetica,Arial,sans-serif;font-size:10px;letter-spacing:.16em;color:#a9b4c7;padding-top:6px;">OIL &amp; GAS INVESTMENT &middot; BEIJING</div>
     </td></tr>
     <tr><td style="padding:30px;">
       <p style="margin:0 0 18px;font-size:17px;line-height:1.6;">Dear ${d.fullName || 'Delegate'},</p>
-      <p style="margin:0 0 18px;font-size:17px;line-height:1.6;">Your registration for the Oil &amp; Gas Summit, holding in February–March 2027 in Beijing, has been received by the Revenue Mobilisation Allocation and Fiscal Commission.</p>
+      <p style="margin:0 0 18px;font-size:17px;line-height:1.6;">Your registration for the Oil &amp; Gas Investment Summit, holding in February–March 2027 in Beijing, has been received by the Revenue Mobilisation Allocation and Fiscal Commission.</p>
       <table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="border-top:1px solid #dcdfd8;margin:0 0 22px;font-family:Helvetica,Arial,sans-serif;font-size:14px;">
         <tr><td style="padding:12px 0 4px;color:#61708c;">Reference</td><td style="padding:12px 0 4px;text-align:right;">${ref}</td></tr>
         <tr><td style="padding:4px 0;color:#61708c;">Category</td><td style="padding:4px 0;text-align:right;">${d.category || '—'}</td></tr>
@@ -74,7 +74,7 @@ async function sendConfirmation(d, ref) {
   const payload = {
     from: process.env.MAIL_FROM,
     to: [d.email],
-    subject: `Registration received — RMAFC Oil & Gas Summit (${ref})`,
+    subject: `Registration received — RMAFC Oil & Gas Investment Summit (${ref})`,
     html: confirmationHtml(d, ref)
   };
   if (process.env.MAIL_BCC) payload.bcc = [process.env.MAIL_BCC];
