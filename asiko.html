@@ -167,6 +167,18 @@
   @media (prefers-reduced-motion: reduce){.hero .bg,.map .pin circle.r{animation:none}.reveal,.tl li{opacity:1;transform:none;transition:none}}
   @media (max-width:860px){.statsband .wrap{grid-template-columns:1fr 1fr}.stat{padding:18px 12px 18px 0;border-left:0;border-top:1px solid #1e2c44}.where{grid-template-columns:1fr;gap:32px}.chain{grid-template-columns:1fr 1fr}.chain div::after{display:none}.vids{grid-template-columns:1fr}.pager{grid-template-columns:1fr 1fr}.pager .all{grid-column:span 2;order:-1}.crumbs .pos{margin-left:0}}
   @media (max-width:860px){.gallery .grid{grid-template-columns:1fr}.gallery .grid.many{grid-template-columns:1fr 1fr}.gallery .grid.many figure:first-child{grid-row:auto;grid-column:span 2}.gallery .grid.many figure:first-child img{aspect-ratio:16/9}.gallery .grid.three figure:first-child{grid-row:auto}.gallery .grid.three figure:first-child img{aspect-ratio:16/9}.wrap{padding:0 18px}.cols{grid-template-columns:1fr;gap:32px}nav.links a.hide-sm{display:none}header.top .wrap{height:auto;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}.fact{grid-template-columns:1fr;gap:2px}}
+  .focus{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .fcard{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--accent);padding:26px 26px 22px;display:flex;flex-direction:column}
+  .fcard .fn{font:600 11px 'IBM Plex Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+  .fcard h3{font-size:24px;line-height:1.2;margin:8px 0 10px}
+  .fcard p.fd{color:var(--muted);font-size:16px;line-height:1.5;margin:0 0 16px}
+  .fcard dl{margin:0 0 16px;border-top:1px solid var(--ink)}
+  .fcard dl div{display:grid;grid-template-columns:120px 1fr;gap:14px;padding:9px 0;border-bottom:1px solid var(--line)}
+  .fcard dt{font:500 10.5px 'IBM Plex Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding-top:3px}
+  .fcard dd{margin:0;font-size:15px;line-height:1.45}
+  .fcard .fs{margin-top:auto;background:var(--accent-soft);padding:12px 14px;font-size:14.5px;line-height:1.45}
+  .fcard .fs b{font:600 10.5px 'IBM Plex Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:3px}
+  @media (max-width:860px){.focus{grid-template-columns:1fr}.fcard dl div{grid-template-columns:1fr;gap:2px}}
 </style>
 </head>
 <body>
@@ -209,6 +221,7 @@
     <p class="illus" data-zh="照片和视频由企业提供。">Photographs and video supplied by the company.</p>
   </div>
 </div>
+
 
 <section>
   <div class="wrap cols">

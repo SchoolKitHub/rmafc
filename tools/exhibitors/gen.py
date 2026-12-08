@@ -103,34 +103,32 @@ COMPANIES = [
 
  dict(slug='ace-energy', name='ACE Energy Group', zh='ACE能源集团',
   own_photos='images',
-  kicker=('Gas · LNG, upstream, power and refining', '天然气 · 液化天然气、上游、电力与炼化'),
-  lede=('A Nigerian integrated energy group developing the 3 MTPA ACE FLNG offshore Escravos and eight more gas projects, near-term oil fields in the Niger Delta, gas-to-power barges and refineries.',
-        '一家尼日利亚综合能源集团，正在开发埃斯克拉沃斯近海300万吨/年ACE浮式液化天然气（FLNG）项目及另外八个天然气项目，以及尼日尔三角洲近期可投产油田、燃气发电驳船和炼油厂。'),
-  facts=[('Flagship project','旗舰项目','3 MTPA ACE FLNG with a 235 MW power barge, offshore Escravos','埃斯克拉沃斯近海300万吨/年ACE FLNG，配套235兆瓦发电驳船'),
-         ('FLNG feed gas','FLNG原料气','550 MMSCFD, from ACE-operated and third-party fields including OML 109, 49, 95, 62 and OPL 281','5.5亿立方英尺/日，来自ACE运营及第三方油田，包括OML 109、49、95、62及OPL 281'),
-         ('FLNG output','FLNG产出','3 MTPA LNG · 150,000 t/yr LPG · 75,000 t/yr propane · 25,000 bopd condensate','液化天然气300万吨/年 · 液化石油气15万吨/年 · 丙烷7.5万吨/年 · 凝析油2.5万桶/日'),
-         ('FLNG status','FLNG进展','Licence to Establish (Feb 2023); FEED under way; MOU and terms of reference with NNPC; Afreximbank mandate letter executed; first gas targeted Q2 2030','已获建设许可（2023年2月）；FEED进行中；已与NNPC签署谅解备忘录及任务书；已签署非洲进出口银行融资委托书；目标2030年第二季度首气'),
-         ('Gas portfolio','天然气项目组合','9 projects, 4 LNG hubs, over 11 MTPA of LNG capacity in development','9个项目、4个液化天然气枢纽，在开发液化天然气产能逾1,100万吨/年'),
-         ('Earliest cash flow','最早现金流','OML 20 gas processing for NLNG, first gas targeted Q2 2028','OML 20天然气处理项目（供应尼日利亚液化天然气公司），目标2028年第二季度首气'),
-         ('Upstream','上游','Osuopele SW (OML 46) and OPL 289 in Nigeria; blocks in Angola and Niger Republic; production target 40,000+ bopd','尼日利亚Osuopele SW（OML 46）及OPL 289；安哥拉及尼日尔共和国区块；产量目标4万桶/日以上'),
+  kicker=('FLNG · Burutu hub · Ijora power · upstream oil', '浮式液化天然气 · 布鲁图枢纽 · 伊乔拉电力 · 上游原油'),
+  lede=('A Nigerian integrated energy group bringing four focus areas to Beijing: the 3 MTPA ACE FLNG offshore Escravos, the Burutu Integrated Energy Hub in Delta State, the 500 MW Ijora power barge for Lagos, and near-term oil from its Niger Delta fields.',
+        '一家尼日利亚综合能源集团，携四大重点领域赴京推介：埃斯克拉沃斯近海300万吨/年ACE浮式液化天然气项目、三角洲州布鲁图综合能源枢纽、服务拉各斯的500兆瓦伊乔拉发电驳船，以及尼日尔三角洲油田的近期原油产量。'),
+  facts=[('Focus areas','重点领域','3 MTPA ACE FLNG · Burutu Integrated Energy Hub · 500 MW Ijora Power Barge · upstream oil','300万吨/年ACE FLNG · 布鲁图综合能源枢纽 · 500兆瓦伊乔拉发电驳船 · 上游原油'),
+         ('NNPC','NNPC','MOU, terms of reference and a joint ACE–NNPC execution team for the FLNG; feedstock terms of reference for the Burutu hub (July 2026)','FLNG项目已签署谅解备忘录及任务书，并成立ACE–NNPC联合执行团队；布鲁图枢纽原料气任务书（2026年7月）'),
+         ('Financing','融资','Afreximbank mandate letter and funding support letter executed for the FLNG','FLNG项目已签署非洲进出口银行融资委托书并获得资金支持函'),
+         ('Delivery partners','交付合作伙伴','Wison New Energies, Siemens Energy, Chart, Baker Hughes, NOV, SLB, Halliburton, Bureau Veritas, ILF and Worley','惠生新能源、西门子能源、Chart、贝克休斯、NOV、斯伦贝谢、哈里伯顿、必维国际检验集团、ILF及Worley'),
          ('Group CEO','集团首席执行官','Engr. Christopher Nwokolo','Christopher Nwokolo工程师'),
          ('Offices','办公地点','Lagos (head office), Port Harcourt, Ontario','拉各斯（总部）、哈科特港、安大略')],
-  about=[('ACE Energy Group is a Nigerian integrated energy group with six specialist companies covering upstream, midstream gas and FLNG, power, refining and trading, energy services and EPC. It is led by Engr. Christopher Nwokolo, formerly Gas Interface Operations Manager at Seplat, with earlier roles at SNEPCo and Chevron.',
-          'ACE能源集团是一家尼日利亚综合能源集团，旗下六家专业公司覆盖上游、中游天然气及FLNG、电力、炼化及贸易、能源服务和EPC。集团由Christopher Nwokolo工程师领导，他曾任Seplat天然气接口运营经理，此前曾任职于SNEPCo和雪佛龙。'),
-         ('The 3 MTPA ACE FLNG offshore Escravos is the group\'s flagship. A co-located 235 MW power barge will take 50 MMSCFD of processed gas for nearby communities and industry. The project received its Licence to Establish in February 2023 and is in FEED with Chinese contractor Wison New Energies, with Chart, Baker Hughes and Siemens Energy among the delivery partners. Financing is being arranged under an executed Afreximbank mandate, and, according to the company, offtake interest has come from buyers including TCC of China.',
-          '埃斯克拉沃斯近海300万吨/年ACE FLNG是集团的旗舰项目。同址的235兆瓦发电驳船将使用5,000万立方英尺/日的处理气，为周边社区和工业供电。该项目于2023年2月获得建设许可，目前正与中国承包商惠生新能源开展FEED，Chart、贝克休斯和西门子能源等为交付合作伙伴。融资依据已签署的非洲进出口银行委托书安排；据公司介绍，包括中国TCC在内的买家已表达承购意向。'),
-         ('Behind it sits a gas portfolio of nine projects across the Niger Delta: a second 3 MTPA FLNG on OPL 289, a 200 MMSCFD gas processing plant on OML 20 supplying NLNG, a 2 MTPA LNG and energy hub at Burutu with NNPC feedstock terms signed in July 2026, a 1.2 MTPA LNG plant in the Lekki Free Trade Zone, the refurbishment of an existing cryogenic barge, four flare-to-LNG sites, inland LPG depots with power plants, and a 1 MTPA gas-to-methanol plant.',
-          '在此之外，集团在尼日尔三角洲拥有九个天然气项目：OPL 289第二座300万吨/年FLNG；OML 20一座日处理2亿立方英尺、向尼日利亚液化天然气公司供气的天然气处理厂；布鲁图200万吨/年液化天然气及能源枢纽（已于2026年7月与NNPC签署原料气条款）；莱基自由贸易区120万吨/年液化天然气厂；一艘现有深冷驳船的翻新；四个燃除气制液化天然气站点；配套发电厂的内陆液化石油气库；以及一座100万吨/年天然气制甲醇厂。'),
-         ('Upstream, ACE is developing two Niger Delta assets with Baker Hughes and Halliburton: Osuopele SW in OML 46, a fully appraised field with ten hydrocarbon-bearing reservoirs, and OPL 289, which it is invited to develop with the concession holder. The group also holds blocks KON 3, KON 10 and KON 14 in Angola\'s Kwanza Basin and three blocks in Niger Republic.',
-          '上游方面，ACE正与贝克休斯和哈里伯顿合作开发尼日尔三角洲两项资产：OML 46内已完成评价、拥有十个含油气储层的Osuopele SW油田，以及应区块持有人邀请开发的OPL 289。集团还持有安哥拉宽扎盆地KON 3、KON 10和KON 14区块及尼日尔共和国三个区块。'),
-         ('In power and refining, the group is developing a 500 MW floating power barge for Lagos State at Ijora, with final investment decision targeted for Q4 2027, a 500 MW plant at the Port of Lomé, Togo, and refineries with Wison Engineering, including a 100,000 bpsd refinery at the Burutu hub.',
-          '在电力和炼化方面，集团正在拉各斯州伊乔拉开发一座500兆瓦浮式发电驳船（目标2027年第四季度最终投资决定），在多哥洛美港开发一座500兆瓦电厂，并与惠生工程合作开发炼油厂，其中包括布鲁图枢纽一座日加工10万桶的炼油厂。')],
-  seeking=[('Equity at project and SPV level, and senior and mezzanine project finance','项目及特殊目的公司层面的股权投资，以及优先级和夹层项目融资'),
-           ('Long-term LNG, LPG and methanol offtake, including buyers in China','长期液化天然气、液化石油气及甲醇承购，包括中国买家'),
-           ('LC and bank guarantee lines for long-lead equipment','长周期设备的信用证及银行保函额度'),
-           ('EPC, fabrication and technology partners for FLNG, gas processing and power barges','FLNG、天然气处理及发电驳船的EPC、制造与技术合作伙伴'),
-           ('Partners for the Osuopele and OPL 289 oil developments','Osuopele及OPL 289原油开发合作伙伴')],
-  docs=[('ACE Energy Group corporate profile','ACE能源集团公司简介'),('ACE Gas & FLNG midstream investor profile (Nov 2026)','ACE天然气及FLNG公司中游投资者简介（2026年11月）'),('ACE upstream portfolio investor deck (under NDA)','ACE上游资产组合投资者简报（需签署保密协议）'),('NNPC–ACE FLNG terms of reference','NNPC–ACE FLNG项目任务书'),('ACE Global Refining and Trading company profile','ACE全球炼化与贸易公司简介')],
+  about=[('ACE Energy Group is a Nigerian integrated energy group with specialist companies covering upstream, midstream gas and FLNG, power, refining and trading, energy services and EPC. It is led by Engr. Christopher Nwokolo, a chartered petroleum engineer and formerly Gas Interface Operations Manager at Seplat, with earlier roles at SNEPCo and Chevron.',
+          'ACE能源集团是一家尼日利亚综合能源集团，旗下专业公司覆盖上游、中游天然气及FLNG、电力、炼化及贸易、能源服务和EPC。集团由Christopher Nwokolo工程师领导，他是特许石油工程师，曾任Seplat天然气接口运营经理，此前曾任职于SNEPCo和雪佛龙。'),
+         ('The four focus areas are connected. Niger Delta gas feeds the FLNG and the Burutu hub, producing LNG, condensate, LPG, refined fuels, methanol and power for export and for the domestic market. Pipeline gas powers the Ijora barge, which sells electricity directly into Lagos. The upstream fields add near-term oil production and cash flow while the larger projects move to final investment decision in 2027.',
+          '四大重点领域相互关联。尼日尔三角洲天然气为FLNG和布鲁图枢纽提供原料，生产液化天然气、凝析油、液化石油气、成品油、甲醇和电力，供出口及国内市场。管道天然气为伊乔拉驳船供气，直接向拉各斯售电。在大型项目于2027年推进最终投资决定的同时，上游油田带来近期原油产量和现金流。'),
+         ('Chinese companies are already part of the programme. Wison New Energies holds the FEED contract for the FLNG and is EPC partner for the Ijora barges, and, according to the company, offtake interest for its LNG has come from buyers including TCC of China. ACE is seeking further Chinese partners for equity, project finance, fabrication and long-term offtake.',
+          '中国企业已参与该项目组合。惠生新能源承担FLNG项目FEED合同，并为伊乔拉驳船的EPC合作伙伴；据公司介绍，包括中国TCC在内的买家已表达液化天然气承购意向。ACE正寻求更多中国合作伙伴参与股权投资、项目融资、制造及长期承购。'),
+         ('Beyond the four focus areas, the group is developing further gas processing, LNG and gas-to-power projects in Nigeria, a 500 MW plant at the Port of Lomé, Togo, and holds exploration blocks in Angola\'s Kwanza Basin and in Niger Republic.',
+          '除四大重点领域外，集团还在尼日利亚开发其他天然气处理、液化天然气及燃气发电项目，在多哥洛美港开发一座500兆瓦电厂，并持有安哥拉宽扎盆地及尼日尔共和国的勘探区块。')],
+  seeking=[('Development, EPC and FPSO partners taking project-level equity alongside ACE and NNPC','与ACE及NNPC共同持有项目层面股权的开发、EPC及FPSO合作伙伴'),
+           ('Pre-development financing through FEED, environmental studies and financial close','覆盖FEED、环境研究至融资关闭阶段的前期开发融资'),
+           ('Senior project finance, standby letters of credit and bank guarantees','优先级项目融资、备用信用证及银行保函'),
+           ('Long-term offtake for LNG, methanol and refined products, including buyers in China','液化天然气、甲醇及成品油的长期承购，包括中国买家')],
+  docs=[('ACE Energy Group investor pack (October 2026)','ACE能源集团投资者资料（2026年10月）'),
+        ('3 MTPA ACE FLNG project brief (under NDA)','300万吨/年ACE FLNG项目简报（需签署保密协议）'),
+        ('Ijora Power Barge Programme presentation (October 2026)','伊乔拉发电驳船项目介绍（2026年10月）'),
+        ('Niger Delta upstream evacuation strategy (under NDA)','尼日尔三角洲上游外输方案（需签署保密协议）'),
+        ('ACE Energy Group corporate profile','ACE能源集团公司简介')],
   sources=[('Gas Processing & LNG: Wison New Energies and Ace Gas & FLNG sign FEED contract','https://www.gasprocessingnews.com/news/2024/12/wison-new-energies-ace-gas-flng-sign-feed-contract-for-nigeria-flng-project/'),
            ('Global Energy Monitor: Ace Gas Nigeria FLNG Terminal','https://gem.wiki/Ace_Gas_Nigeria_FLNG_Terminal')]),
 ]
@@ -272,6 +270,18 @@ def page(c, idx):
                 '<p class="illus" data-zh="示意图片。企业提供实景照片后将予以替换。">Illustrative images. They will be replaced with the company\'s own photographs once supplied.</p>')
         if slug == 'sinopec':
             note = '<p class="illus" data-zh="部分为示意图片。">Some images are illustrative.</p>'
+    fx = R.get('focus', [])
+    focus = ''
+    if fx:
+        cards = ''
+        for i, f in enumerate(fx, 1):
+            rows = ''.join(f'<div><dt data-zh="{E(kz)}">{E(ke)}</dt><dd data-zh="{E(vz)}">{E(ve)}</dd></div>' for ke, kz, ve, vz in f['rows'])
+            cards += (f'<article class="fcard reveal"><span class="fn" data-zh="{i:02d} · {E(f["place"][1])}">{i:02d} · {E(f["place"][0])}</span>'
+                      f'<h3 data-zh="{E(f["title"][1])}">{E(f["title"][0])}</h3><p class="fd" data-zh="{E(f["desc"][1])}">{E(f["desc"][0])}</p>'
+                      f'<dl>{rows}</dl><div class="fs"><b data-zh="进展">Status</b><span data-zh="{E(f["status"][1])}">{E(f["status"][0])}</span></div></article>')
+        fh = R.get('focus_head', ('Focus areas', '重点领域', 'What the company is bringing to Beijing', '本次赴京推介项目'))
+        focus = (f'<section><div class="wrap"><span class="label mono" data-zh="{E(fh[1])}">{E(fh[0])}</span>'
+                 f'<h2 data-zh="{E(fh[3])}">{E(fh[2])}</h2><div class="focus">{cards}</div></div></section>')
     stats = ('<div class="statsband"><div class="wrap">' + ''.join(stat_html(*s) for s in R['stats']) + '</div></div>') if R.get('stats') else ''
     # where & when
     locs = R.get('locs', [])
@@ -303,7 +313,7 @@ def page(c, idx):
         '{{FACTS}}': facts, '{{ABOUT}}': about, '{{SEEKING}}': li(c['seeking']), '{{DOCS}}': docs, '{{SOURCES}}': src, '{{FILES}}': files,
         '{{CHAIN}}': chain_html(slug), '{{MAILTO}}': f'mailto:{MAIL}?subject={subj}&amp;body={body}',
         '{{GALLERY}}': gallery, '{{VIDEOS}}': videos, '{{GALLERYNOTE}}': note, '{{GRIDCLASS}}': grid, '{{OGIMG}}': SITE + ims[0][0],
-        '{{HEROBG}}': ims[0][0], '{{STATS}}': stats, '{{WHERE}}': where, '{{PAGER}}': pager, '{{CRUMBS}}': crumbs,
+        '{{HEROBG}}': ims[0][0], '{{STATS}}': stats, '{{FOCUS}}': focus, '{{WHERE}}': where, '{{PAGER}}': pager, '{{CRUMBS}}': crumbs,
         '{{SEEKHEAD}}': 'Potential partnership areas' if feat else 'Partners sought', '{{SEEKHEAD_ZH}}': '潜在合作领域' if feat else '寻求的合作伙伴',
         '{{CTA_EN}}': 'Express interest' if feat else 'Request a meeting', '{{CTA_ZH}}': '表达合作意向' if feat else '预约会谈',
         '{{CTAH}}': 'Express interest' if feat else 'Meet them in Beijing', '{{CTAH_ZH}}': '表达合作意向' if feat else '在北京会面',
