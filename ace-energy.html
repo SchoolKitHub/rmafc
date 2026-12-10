@@ -180,8 +180,57 @@
   .fcard .fs b{font:600 10.5px 'IBM Plex Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:3px}
   @media (max-width:860px){.focus{grid-template-columns:1fr}.fcard dl div{grid-template-columns:1fr;gap:2px}}
 </style>
+<script>(function(){try{if(sessionStorage.getItem('gate-ace-energy')!=='ok')document.documentElement.className+=' locked';}catch(e){document.documentElement.className+=' locked';}})();</script>
+<style>
+  html.locked,html.locked body{overflow:hidden}
+  html.locked body>*:not(#gate){filter:blur(14px);pointer-events:none;user-select:none}
+  #gate{display:none}
+  html.locked #gate{display:flex;position:fixed;inset:0;z-index:9999;background:#fff;color:#1b2230;align-items:center;justify-content:center;padding:24px;overflow:auto}
+  #gate .gi{max-width:520px;width:100%;text-align:center;font-family:'IBM Plex Sans',Arial,sans-serif}
+  #gate .gl{display:inline-block;background:#fff;box-shadow:0 2px 18px rgba(0,0,0,.08);padding:14px 18px;margin-bottom:34px}
+  #gate .gl img{display:block;width:220px;height:auto}
+  #gate .stamp{display:inline-block;border:6px solid #2e333d;padding:4px 26px;transform:rotate(-3deg);font:700 clamp(24px,8vw,58px)/1.1 Georgia,'Times New Roman',serif;letter-spacing:.06em;color:#2e333d;max-width:100%;box-sizing:border-box}
+  @media (max-width:480px){#gate .stamp{border-width:4px;padding:4px 12px;letter-spacing:.03em}}
+  #gate .req{font:600 12px 'IBM Plex Mono',monospace;letter-spacing:.22em;color:#c99a3b;margin:18px 0 12px}
+  #gate p{font-size:15px;line-height:1.55;color:#555c68;margin:0 auto 30px;max-width:400px}
+  #gate form{display:flex;align-items:center;border-bottom:1.5px solid #1b2230;max-width:330px;margin:0 auto}
+  #gate input{flex:1;border:0;outline:0;background:transparent;padding:12px 4px;font:500 15px 'IBM Plex Mono',monospace;letter-spacing:.18em;text-align:center;color:#1b2230;min-width:0}
+  #gate input::placeholder{font-size:11px;letter-spacing:.2em;color:#b6bbc4}
+  #gate button{border:0;background:transparent;font:700 12px 'IBM Plex Mono',monospace;letter-spacing:.12em;cursor:pointer;color:#1b2230;padding:12px 2px}
+  #gate .err{min-height:20px;font-size:13px;color:#c0392b;margin-top:12px}
+  #gate .glang{font:600 11px 'IBM Plex Mono',monospace;color:#1b2230;border:1px solid #c9cdd6;padding:3px 8px;margin-left:6px;cursor:pointer;background:#fff}
+  #gate .gf{font:500 10px 'IBM Plex Mono',monospace;letter-spacing:.16em;color:#b6bbc4;margin-top:46px}
+  #gate.shake form{animation:gs .35s}
+  @keyframes gs{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+</style>
 </head>
 <body>
+<div id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-t">
+  <div class="gi">
+    <div class="gl"><img src="/assets/rmafc-lockup.png" alt="Revenue Mobilisation Allocation and Fiscal Commission (RMAFC)"></div>
+    <div><span class="stamp" id="gate-t">CONFIDENTIAL</span></div>
+    <div class="req" data-zh="需要授权">AUTHORISATION REQUIRED</div>
+    <p data-zh="本页面包含为RMAFC油气投资峰会编制的保密项目信息。请输入访问码继续。">This page contains confidential project information prepared for the RMAFC Oil &amp; Gas Investment Summit. Enter the access code to continue.</p>
+    <form id="gate-f" autocomplete="off"><input id="gate-i" type="password" inputmode="numeric" placeholder="ENTER ACCESS CODE" aria-label="Access code"><button type="submit" data-zh="验证 →">VERIFY →</button></form>
+    <div class="err" id="gate-e" aria-live="polite"></div>
+    <div class="gf">RMAFC OIL &amp; GAS INVESTMENT SUMMIT · BEIJING · <button type="button" id="gate-l" class="glang">中文</button></div>
+  </div>
+</div>
+<script>(function(){
+  var H='71d453410f013b8171bfc7a108621a978e03bf1515e1a303524c409d0360ffba',K='gate-ace-energy',g=document.getElementById('gate'),f=document.getElementById('gate-f'),i=document.getElementById('gate-i'),e=document.getElementById('gate-e');
+  if(!document.documentElement.classList.contains('locked'))return;
+  function ph(){var z=document.documentElement.lang==='zh-CN';i.placeholder=z?'输入访问码':'ENTER ACCESS CODE';document.getElementById('gate-l').textContent=z?'EN':'中文';}
+  setTimeout(function(){ph();i.focus();},60);
+  document.getElementById('gate-l').addEventListener('click',function(){var l=document.getElementById('lang');if(l)l.click();ph();});
+  function hex(b){return Array.prototype.map.call(new Uint8Array(b),function(x){return('0'+x.toString(16)).slice(-2);}).join('');}
+  f.addEventListener('submit',function(ev){ev.preventDefault();
+    crypto.subtle.digest('SHA-256',new TextEncoder().encode(i.value.trim())).then(function(d){
+      if(hex(d)===H){try{sessionStorage.setItem(K,'ok');}catch(x){}document.documentElement.classList.remove('locked');}
+      else{var zh=document.documentElement.lang==='zh-CN';e.textContent=zh?'访问码不正确，请重试。':'Incorrect access code. Please try again.';i.value='';g.classList.remove('shake');void g.offsetWidth;g.classList.add('shake');i.focus();}
+    });
+  });
+})();</script>
+
 <a class="strip" href="https://rmafc.gov.ng/" target="_blank" rel="noopener"><b style="font-weight:400" data-zh="RMAFC 官方网站">Official RMAFC website</b><span>rmafc.gov.ng →</span></a>
 <header class="top">
   <div class="wrap">

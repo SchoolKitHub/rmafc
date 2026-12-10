@@ -250,6 +250,7 @@ RICH = {
    files=[('Investor presentation (PDF, 21 pages)','投资者演示（PDF，21页）','/participants/asiko/asiko-upstream-gas-investor-deck.pdf')],
    card=('Raising up to US$60m for flare gas and CNG','为燃除气及压缩天然气项目融资最高6,000万美元')),
  'ace-energy': dict(status='exhibitor', seg='gas', order=3,
+   gate='71d453410f013b8171bfc7a108621a978e03bf1515e1a303524c409d0360ffba',  # SHA-256 of the access code; page is behind an access-code overlay
    stats=[(dict(n=3, suf=' MTPA'), 'ACE FLNG, offshore Escravos', 'ACE FLNG，埃斯克拉沃斯近海'), (dict(n=100000), 'bpd refinery at the Burutu hub', '布鲁图枢纽炼油厂（桶/日）'), (dict(n=500, suf=' MW'), 'Ijora power barge, Lagos', '拉各斯伊乔拉发电驳船'), (dict(n=25000), 'bopd upstream plateau, Phase 1', '上游一期稳产（桶/日）')],
    focus=[
     dict(place=('Offshore Escravos, Delta State', '三角洲州埃斯克拉沃斯近海'),
