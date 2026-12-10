@@ -180,7 +180,7 @@
   .fcard .fs b{font:600 10.5px 'IBM Plex Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:3px}
   @media (max-width:860px){.focus{grid-template-columns:1fr}.fcard dl div{grid-template-columns:1fr;gap:2px}}
 </style>
-<script>(function(){try{if(sessionStorage.getItem('gate-ace-energy')!=='ok')document.documentElement.className+=' locked';}catch(e){document.documentElement.className+=' locked';}})();</script>
+<script>document.documentElement.className+=' locked';</script>
 <style>
   html.locked,html.locked body{overflow:hidden}
   html.locked body>*:not(#gate){filter:blur(14px);pointer-events:none;user-select:none}
@@ -225,7 +225,7 @@
   function hex(b){return Array.prototype.map.call(new Uint8Array(b),function(x){return('0'+x.toString(16)).slice(-2);}).join('');}
   f.addEventListener('submit',function(ev){ev.preventDefault();
     crypto.subtle.digest('SHA-256',new TextEncoder().encode(i.value.trim())).then(function(d){
-      if(hex(d)===H){try{sessionStorage.setItem(K,'ok');}catch(x){}document.documentElement.classList.remove('locked');}
+      if(hex(d)===H){document.documentElement.classList.remove('locked');}
       else{var zh=document.documentElement.lang==='zh-CN';e.textContent=zh?'访问码不正确，请重试。':'Incorrect access code. Please try again.';i.value='';g.classList.remove('shake');void g.offsetWidth;g.classList.add('shake');i.focus();}
     });
   });

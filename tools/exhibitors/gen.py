@@ -228,7 +228,7 @@ def chain_html(slug):
     return f'<div style="margin-top:30px"><span class="label mono" data-zh="价值链定位">Position in the value chain</span><div class="chain">{cells}</div></div>'
 
 
-GATE_HEAD = """<script>(function(){try{if(sessionStorage.getItem('gate-%(slug)s')!=='ok')document.documentElement.className+=' locked';}catch(e){document.documentElement.className+=' locked';}})();</script>
+GATE_HEAD = """<script>document.documentElement.className+=' locked';</script>
 <style>
   html.locked,html.locked body{overflow:hidden}
   html.locked body>*:not(#gate){filter:blur(14px);pointer-events:none;user-select:none}
@@ -272,7 +272,7 @@ GATE_BODY = """<div id="gate" role="dialog" aria-modal="true" aria-labelledby="g
   function hex(b){return Array.prototype.map.call(new Uint8Array(b),function(x){return('0'+x.toString(16)).slice(-2);}).join('');}
   f.addEventListener('submit',function(ev){ev.preventDefault();
     crypto.subtle.digest('SHA-256',new TextEncoder().encode(i.value.trim())).then(function(d){
-      if(hex(d)===H){try{sessionStorage.setItem(K,'ok');}catch(x){}document.documentElement.classList.remove('locked');}
+      if(hex(d)===H){document.documentElement.classList.remove('locked');}
       else{var zh=document.documentElement.lang==='zh-CN';e.textContent=zh?'访问码不正确，请重试。':'Incorrect access code. Please try again.';i.value='';g.classList.remove('shake');void g.offsetWidth;g.classList.add('shake');i.focus();}
     });
   });
