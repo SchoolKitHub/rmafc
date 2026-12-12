@@ -168,6 +168,8 @@ shead = (head.replace('{{NAME}} · {{STATUS_EN}} · RMAFC Oil &amp; Gas Investme
          .replace('{{URL}}', f'{SITE}/{SHOW}').replace('{{OGIMG}}', SITE + '/assets/og-summit-2027.jpg')
          .replace('{{JSONLD}}', json.dumps({"@context": "https://schema.org", "@type": "CollectionPage", "name": "Company showcase", "url": f"{SITE}/{SHOW}"})))
 out = shead + css + '</style>\n</head>\n' + hdr.replace('{{SLUG}}', SHOW) + body + foot.replace('{{SCRIPT}}', FX + extra_js).replace('{{SLUG}}', SHOW)
+# Access-code overlay on the listing (code held only as a SHA-256 hash).
+out = add_gate(out, SHOW, '9dcdcf238c14a50071b6d96691f75eac61a8a7882ee16443aba41b5916014c65')
 assert '{{' not in out, out[out.index('{{'):out.index('{{') + 40]
 open(os.path.join(OUT, SHOW + '.html'), 'w').write(out)
 print('showcase', len(out))
