@@ -371,6 +371,7 @@ def page(c, idx):
         '{{GALLERY}}': gallery, '{{VIDEOS}}': videos, '{{GALLERYNOTE}}': note, '{{GRIDCLASS}}': grid, '{{OGIMG}}': SITE + ims[0][0],
         '{{HEROBG}}': ims[0][0], '{{STATS}}': stats, '{{FOCUS}}': focus, '{{WHERE}}': where, '{{PAGER}}': pager, '{{CRUMBS}}': crumbs,
         '{{SEEKHEAD}}': 'Potential partnership areas' if feat else 'Partners sought', '{{SEEKHEAD_ZH}}': '潜在合作领域' if feat else '寻求的合作伙伴',
+        '{{MEETKIND}}': 'interest' if feat else 'meeting',
         '{{CTA_EN}}': 'Express interest' if feat else 'Request a meeting', '{{CTA_ZH}}': '表达合作意向' if feat else '预约会谈',
         '{{CTAH}}': 'Express interest' if feat else 'Meet them in Beijing', '{{CTAH_ZH}}': '表达合作意向' if feat else '在北京会面',
         '{{CTAP}}': ('Expressions of interest are received by the summit secretariat. Summit: February–March 2027, China World Hotel, Beijing.' if feat else

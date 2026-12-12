@@ -39,6 +39,50 @@
   body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'Source Sans 3',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
   a{color:var(--accent)}
   .wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+  /* request-a-meeting overlay */
+  .mt{position:fixed;inset:0;z-index:9000;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(9,16,30,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;transition:opacity .25s ease}
+  .mt.on{opacity:1}
+  .mt .card{position:relative;width:100%;max-width:520px;max-height:calc(100vh - 40px);overflow:auto;background:#fff;color:#0f1a2e;border-radius:18px;box-shadow:0 30px 80px -20px rgba(9,16,30,.55);transform:translateY(24px) scale(.98);transition:transform .32s cubic-bezier(.2,.9,.3,1.2)}
+  .mt.on .card{transform:none}
+  .mt .top{background:linear-gradient(135deg,#0d7a4f 0%,#0a5a3b 100%);color:#fff;padding:26px 28px 22px;border-radius:18px 18px 0 0;position:relative;overflow:hidden}
+  .mt .top:after{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.18),transparent 70%)}
+  .mt .eyebrow{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.16em;opacity:.85;text-transform:uppercase}
+  .mt h3{margin:6px 0 4px;font-family:Oswald,sans-serif;font-size:26px;font-weight:600;letter-spacing:.01em;line-height:1.15}
+  .mt .sub{margin:0;font-size:14px;opacity:.85}
+  .mt .x{position:absolute;top:14px;right:14px;z-index:1;width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:20px;line-height:34px;cursor:pointer;transition:background .2s}
+  .mt .x:hover{background:rgba(255,255,255,.3)}
+  .mt form{padding:22px 28px 26px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .mt .fl{display:flex;flex-direction:column;gap:6px;grid-column:span 2}
+  .mt .fl.half{grid-column:span 1}
+  .mt label{font-size:13px;font-weight:600;color:#3b4660}
+  .mt label i{font-style:normal;color:#0d7a4f}
+  .mt input,.mt textarea{font:inherit;font-size:15px;color:#0f1a2e;background:#f6f7f4;border:1.5px solid #e2e5dd;border-radius:10px;padding:11px 13px;transition:border-color .2s,background .2s,box-shadow .2s;width:100%}
+  .mt textarea{min-height:92px;resize:vertical}
+  .mt input:focus,.mt textarea:focus{outline:0;border-color:#0d7a4f;background:#fff;box-shadow:0 0 0 4px rgba(13,122,79,.12)}
+  .mt .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+  .mt .go{grid-column:span 2;margin-top:4px;border:0;border-radius:999px;padding:14px 20px;background:#0d7a4f;color:#fff;font:600 15px/1 'Source Sans 3',sans-serif;letter-spacing:.03em;cursor:pointer;transition:transform .15s,box-shadow .2s,background .2s;box-shadow:0 10px 24px -10px rgba(13,122,79,.7)}
+  .mt .go:hover{background:#0b6a45;transform:translateY(-1px)}
+  .mt .go[disabled]{opacity:.7;cursor:wait;transform:none}
+  .mt .msg{grid-column:span 2;margin:0;font-size:13px;color:#c0392b;min-height:0}
+  .mt .fine{grid-column:span 2;margin:0;font-size:12px;color:#7a8499;text-align:center}
+  .mt .done{padding:38px 28px 34px;text-align:center}
+  .mt .tick{width:64px;height:64px;margin:0 auto 14px;border-radius:50%;background:#e2efe8;display:flex;align-items:center;justify-content:center;animation:mtpop .5s cubic-bezier(.2,.9,.3,1.4)}
+  .mt .tick svg{width:30px;height:30px}
+  .mt .tick path{stroke:#0d7a4f;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:30;stroke-dashoffset:30;animation:mtdraw .45s .2s ease forwards}
+  .mt .done h4{margin:0 0 6px;font-family:Oswald,sans-serif;font-size:24px;font-weight:600}
+  .mt .done p{margin:0 auto 20px;max-width:36ch;color:#59637a;font-size:15px}
+  .mt .done .go{display:inline-block;padding:12px 26px}
+  @keyframes mtpop{0%{transform:scale(.4);opacity:0}100%{transform:scale(1);opacity:1}}
+  @keyframes mtdraw{to{stroke-dashoffset:0}}
+  html.mt-open,html.mt-open body{overflow:hidden}
+  @media (max-width:560px){
+    .mt{align-items:flex-end;padding:0}
+    .mt .card{max-width:none;border-radius:20px 20px 0 0;max-height:92vh;transform:translateY(100%)}
+    .mt .top{border-radius:20px 20px 0 0;padding:24px 22px 20px}
+    .mt form{grid-template-columns:1fr;padding:20px 22px 26px}
+    .mt .fl.half{grid-column:span 2}
+  }
+  @media (prefers-reduced-motion:reduce){.mt,.mt .card{transition:none}.mt .tick,.mt .tick path{animation:none;stroke-dashoffset:0}}
   .mono{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:500}
   h1,h2,h3{font-family:Oswald,sans-serif;text-transform:uppercase;line-height:1.1;margin:0;font-weight:600}
   .strip{display:block;background:#0b1526;color:#f2f4f1;text-decoration:none;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;text-align:center;padding:7px 16px}
@@ -218,7 +262,7 @@
     <div class="zhname">{{NAME_ZH}}</div>
     <p class="lede" data-zh="{{LEDE_ZH}}">{{LEDE}}</p>
     <div class="actions">
-      <a class="btn" href="{{MAILTO}}" data-zh="{{CTA_ZH}}">{{CTA_EN}}</a>
+      <a class="btn js-meet" href="{{MAILTO}}" data-co="{{NAME}}" data-co-zh="{{NAME_ZH}}" data-kind="{{MEETKIND}}" data-zh="{{CTA_ZH}}">{{CTA_EN}}</a>
       <a class="btn ghost" href="/register?category=investor&amp;utm_source=exhibitor-page&amp;utm_medium=web&amp;utm_campaign={{SLUG}}" data-zh="注册参加北京峰会">Register for Beijing</a>
     </div>
   </div>
@@ -268,7 +312,7 @@
         <h2 data-zh="{{CTAH_ZH}}">{{CTAH}}</h2>
         <p data-zh="{{CTAP_ZH}}">{{CTAP}}</p>
       </div>
-      <a class="btn" href="{{MAILTO}}" data-zh="{{CTA_ZH}}">{{CTA_EN}}</a>
+      <a class="btn js-meet" href="{{MAILTO}}" data-co="{{NAME}}" data-co-zh="{{NAME_ZH}}" data-kind="{{MEETKIND}}" data-zh="{{CTA_ZH}}">{{CTA_EN}}</a>
     </div>
     {{PAGER}}
     <p class="note" data-zh="{{NOTELEAD_ZH}}仅供参考，不构成RMAFC对该企业或项目的认可或背书。投资者应自行开展尽职调查。">{{NOTELEAD}} It is for information only and is not an endorsement of the company or its project by RMAFC. Investors should carry out their own due diligence.</p>
@@ -297,6 +341,50 @@
     render();
   });
   document.querySelectorAll('a[href^="mailto:"]').forEach(function(a){a.addEventListener('click',function(){if(typeof gtag==='function')gtag('event','meeting_request',{exhibitor:'{{SLUG}}'});});});
+  (function(){
+    var links=document.querySelectorAll('.js-meet');if(!links.length||!window.fetch)return;
+    var T={en:{meeting:['Request a meeting','with'],interest:['Express interest','in'],sub:'The summit secretariat will pass your request on and get back to you.',name:'Full name',org:'Organisation',email:'Email',phone:'Phone / WeChat',country:'Country',msg:'What would you like to discuss?',msgPh:'A line or two on your interest, investment focus or preferred timing.',opt:'optional',send:'Send request',sending:'Sending…',fine:'Your details go only to the summit secretariat.',req:'Please add your name, organisation and a valid email.',fail:'Something went wrong. Please try again, or email ',doneH:'Request sent',doneP:'Thank you. The summit secretariat has received your request and will be in touch shortly. A confirmation is on its way to your inbox.',close:'Close'},
+           zh:{meeting:['预约会谈',''],interest:['表达合作意向',''],sub:'峰会秘书处将转达您的请求并与您联系。',name:'姓名',org:'单位',email:'电子邮箱',phone:'电话 / 微信',country:'国家/地区',msg:'您希望沟通的内容',msgPh:'简要说明您的兴趣、投资方向或希望的时间。',opt:'选填',send:'提交请求',sending:'正在提交…',fine:'您的信息仅提供给峰会秘书处。',req:'请填写姓名、单位和有效的电子邮箱。',fail:'提交失败，请重试，或发送邮件至 ',doneH:'请求已提交',doneP:'谢谢！峰会秘书处已收到您的请求，将尽快与您联系。确认邮件已发送至您的邮箱。',close:'关闭'}};
+    var MAIL='summit@rmafcinvestmentsummit2026.org',box,last;
+    function E(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+    function close(){if(!box)return;box.classList.remove('on');document.documentElement.classList.remove('mt-open');var b=box;box=null;setTimeout(function(){b.remove();},260);document.removeEventListener('keydown',key);if(last)last.focus();}
+    function key(e){if(e.key==='Escape')close();}
+    function open(a){
+      last=a;var zh=document.documentElement.lang==='zh-CN',t=T[zh?'zh':'en'],kind=a.getAttribute('data-kind')==='interest'?'interest':'meeting';
+      var co=zh?(a.getAttribute('data-co-zh')||a.getAttribute('data-co')):a.getAttribute('data-co'),h=t[kind];
+      box=document.createElement('div');box.className='mt';box.setAttribute('role','dialog');box.setAttribute('aria-modal','true');box.setAttribute('aria-labelledby','mt-h');
+      box.innerHTML='<div class="card"><button type="button" class="x" aria-label="'+t.close+'">×</button>'+
+        '<div class="top"><div class="eyebrow">'+E(h[0])+'</div><h3 id="mt-h">'+E(co)+'</h3><p class="sub">'+t.sub+'</p></div>'+
+        '<form novalidate>'+
+        '<div class="fl half"><label for="mt-n">'+t.name+' <i>*</i></label><input id="mt-n" name="name" autocomplete="name" required></div>'+
+        '<div class="fl half"><label for="mt-o">'+t.org+' <i>*</i></label><input id="mt-o" name="organisation" autocomplete="organization" required></div>'+
+        '<div class="fl half"><label for="mt-e">'+t.email+' <i>*</i></label><input id="mt-e" name="email" type="email" autocomplete="email" required></div>'+
+        '<div class="fl half"><label for="mt-p">'+t.phone+'</label><input id="mt-p" name="phone" autocomplete="tel" placeholder="'+t.opt+'"></div>'+
+        '<div class="fl"><label for="mt-c">'+t.country+'</label><input id="mt-c" name="country" autocomplete="country-name" placeholder="'+t.opt+'"></div>'+
+        '<div class="fl"><label for="mt-m">'+t.msg+'</label><textarea id="mt-m" name="message" placeholder="'+t.msgPh+'"></textarea></div>'+
+        '<input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">'+
+        '<p class="msg" aria-live="polite"></p><button class="go" type="submit">'+t.send+' →</button><p class="fine">'+t.fine+'</p></form></div>';
+      document.body.appendChild(box);document.documentElement.classList.add('mt-open');
+      requestAnimationFrame(function(){requestAnimationFrame(function(){box&&box.classList.add('on');});});
+      setTimeout(function(){var n=document.getElementById('mt-n');if(n)n.focus();},120);
+      box.addEventListener('click',function(e){if(e.target===box)close();});
+      box.querySelector('.x').addEventListener('click',close);document.addEventListener('keydown',key);
+      var f=box.querySelector('form'),m=box.querySelector('.msg'),g=box.querySelector('.go');
+      f.addEventListener('submit',function(e){e.preventDefault();
+        var d={};Array.prototype.forEach.call(f.elements,function(x){if(x.name)d[x.name]=x.value.trim();});
+        if(!d.name||!d.organisation||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)){m.textContent=t.req;return;}
+        m.textContent='';g.disabled=true;g.textContent=t.sending;
+        d.company=a.getAttribute('data-co');d.kind=kind;d.slug='{{SLUG}}';d.lang=zh?'zh':'en';
+        fetch('/api/meeting',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)}).then(function(r){if(!r.ok)throw 0;
+          if(typeof gtag==='function')gtag('event','meeting_request_sent',{exhibitor:'{{SLUG}}',kind:kind});
+          var c=box.querySelector('.card');c.querySelector('form').remove();c.querySelector('.top').remove();
+          var dn=document.createElement('div');dn.className='done';dn.innerHTML='<div class="tick"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h4>'+t.doneH+'</h4><p>'+t.doneP+'</p><button type="button" class="go">'+t.close+'</button>';
+          c.appendChild(dn);dn.querySelector('.go').addEventListener('click',close);dn.querySelector('.go').focus();
+        }).catch(function(){g.disabled=false;g.textContent=t.send+' →';m.innerHTML=t.fail+'<a href="'+a.getAttribute('href')+'">'+MAIL+'</a>.';});
+      });
+    }
+    links.forEach(function(a){a.addEventListener('click',function(e){if(e.metaKey||e.ctrlKey)return;e.preventDefault();if(typeof gtag==='function')gtag('event','meeting_request_open',{exhibitor:'{{SLUG}}'});open(a);});});
+  })();
   {{SCRIPT}}
   render();
 })();
