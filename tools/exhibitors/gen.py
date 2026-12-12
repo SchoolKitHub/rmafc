@@ -279,6 +279,8 @@ GATE_BODY = """<div id="gate" role="dialog" aria-modal="true" aria-labelledby="g
 })();</script>
 """
 
+COMPANY_GATE = '71d453410f013b8171bfc7a108621a978e03bf1515e1a303524c409d0360ffba'  # sha256('21897662')
+
 def add_gate(out, slug, h):
     out = out.replace('</head>', GATE_HEAD.replace('%(slug)s', slug) + '</head>', 1)
     return out.replace('<body>', '<body>\n' + GATE_BODY.replace('%(slug)s', slug).replace('%(hash)s', h), 1)
@@ -391,8 +393,8 @@ def page(c, idx):
 
 for i, c in enumerate(ALL):
     out = page(c, i)
-    if RICH.get(c['slug'], {}).get('gate'):
-        out = add_gate(out, c['slug'], RICH[c['slug']]['gate'])
+    # Every company page sits behind the access-code overlay (code held as a SHA-256 hash).
+    out = add_gate(out, c['slug'], RICH.get(c['slug'], {}).get('gate') or COMPANY_GATE)
     open(os.path.join(OUT, c['slug'] + '.html'), 'w').write(out)
     print(f"{i+1:2d} {c['slug']:20s} {len(out):7d}")
 
