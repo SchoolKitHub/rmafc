@@ -2,7 +2,7 @@
 EX = 'exhibition'
 head = TPL[:TPL.index('</style>')]
 hdr = TPL[TPL.index('<body>'):TPL.index('<div class="hero">')]
-foot = TPL[TPL.index('<footer>'):]
+foot = TPL[TPL.index('<section class="consultants"'):]
 
 css = r"""
   .xhero{position:relative;overflow:hidden;background:#0b1526;color:#f2f4f1;padding:56px 0 48px}
@@ -52,7 +52,7 @@ body = f"""
     <div class="gov"><img src="/assets/coat-of-arms.png" alt="Coat of Arms of Nigeria"><div><b data-zh="尼日利亚总统府">The Presidency</b><span data-zh="收入调动、分配与财政委员会">Revenue Mobilisation Allocation and Fiscal Commission</span></div></div>
     <span class="tag mono" data-zh="展览 · 北京中国大饭店">Exhibition · China World Hotel, Beijing</span>
     <h1 data-zh="展位与展览平面图">Booths and exhibition floor</h1>
-    <p class="lede" data-zh="展位位于主会场外的登记长廊和茶歇区，所有参会代表进出会场都会经过。峰会时间：2027年2月至3月，北京中国大饭店。">Booths line the registration corridor and the tea-break gallery outside the main hall, where every delegate passes on the way in and out. Summit: February–March 2027, China World Hotel, Beijing.</p>
+    <p class="lede" data-zh="展位位于主会场外的登记长廊和茶歇区，所有参会代表进出会场都会经过。峰会时间：2027年3月23日至24日，北京中国大饭店。">Booths line the registration corridor and the tea-break gallery outside the main hall, where every delegate passes on the way in and out. Summit: March 23–24, 2027, China World Hotel, Beijing.</p>
     <div class="present" style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="{mailto}" data-zh="预订展位">Reserve a booth</a><a class="btn ghost" style="color:#f2f4f1" href="#floor" data-zh="查看平面图">See the floor plan</a></div>
   </div>
 </div>
