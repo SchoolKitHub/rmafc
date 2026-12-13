@@ -234,6 +234,10 @@
   .fcard .fs{margin-top:auto;background:var(--accent-soft);padding:12px 14px;font-size:14.5px;line-height:1.45}
   .fcard .fs b{font:600 10.5px 'IBM Plex Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:3px}
   @media (max-width:860px){.focus{grid-template-columns:1fr}.fcard dl div{grid-template-columns:1fr;gap:2px}}
+
+  .cs-row{display:flex;flex-wrap:nowrap;align-items:center;justify-content:center;gap:0 48px}
+  .cs-sep{flex:none;width:2px;height:64px;border-radius:2px;background:#1e5bb8}
+  @media (max-width:640px){.cs-row{flex-direction:column;gap:22px 0}.cs-sep{width:72px;height:2px}}
 </style>
 </head>
 <body>
@@ -323,8 +327,9 @@
   <div style="max-width:1240px;margin:0 auto;padding:40px 32px 36px;text-align:center">
     <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.2em;color:#0d7a4f;margin-bottom:8px" data-zh="峰会顾问机构">SUMMIT CONSULTANTS</div>
     <div style="font-size:14px;color:#5b6472;margin-bottom:24px" data-zh="峰会由RMAFC主办，并由其在阿布贾和北京的顾问机构协助筹办。">The summit is organised by RMAFC with its consultants in Abuja and Beijing.</div>
-    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:28px 72px">
+    <div class="cs-row">
       <figure style="margin:0;display:flex;flex-direction:column;align-items:center;gap:10px"><img src="/assets/partners/jayz-consult-logo.png" alt="Jayz Consult"  style="height:52px;width:auto;display:block"><figcaption style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.16em;color:#6b7385" data-zh="阿布贾">ABUJA</figcaption></figure>
+      <span class="cs-sep" aria-hidden="true"></span>
       <figure style="margin:0;display:flex;flex-direction:column;align-items:center;gap:10px"><img src="/assets/partners/topco-lockup.png" alt="Topco — The Oriental Pro-Energy Consulting Organization"  style="height:52px;width:auto;max-width:100%;display:block"><figcaption style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.16em;color:#6b7385" data-zh="北京">BEIJING</figcaption></figure>
     </div>
   </div>

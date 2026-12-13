@@ -3,11 +3,12 @@
 #  - every SPA page: a band right above the footer (replaces the small footer strip)
 import sys
 def tiles(h):
-    return f'''<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 28px 72px;">
+    return f'''<div class="cs-row">
           <figure style="margin: 0; display: flex; flex-direction: column; align-items: center; gap: 10px;">
             <img src="/assets/partners/jayz-consult-logo.png" alt="Jayz Consult" style="height: {h}px; width: auto; display: block;">
             <figcaption style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: .16em; color: #6b7385;">ABUJA</figcaption>
           </figure>
+          <span class="cs-sep" aria-hidden="true"></span>
           <figure style="margin: 0; display: flex; flex-direction: column; align-items: center; gap: 10px;">
             <img src="/assets/partners/topco-lockup.png" alt="Topco — The Oriental Pro-Energy Consulting Organization" style="height: {h}px; width: auto; max-width: 100%; display: block;">
             <figcaption style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: .16em; color: #6b7385;">BEIJING</figcaption>
