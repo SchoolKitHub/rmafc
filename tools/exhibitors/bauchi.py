@@ -76,7 +76,7 @@ IMG_B = [('/assets/showcase/pipeline-run.jpg', 'Pipeline corridor', '管道走�
          ('/assets/showcase/gas-plant.jpg', 'Gas processing', '天然气处理'),
          ('/assets/showcase/gas-modules.jpg', 'Process modules', '工艺模块'),
          ('/assets/exhibitors/industrial-site.jpg', 'Industrial site', '工业场地'),
-         ('/assets/showcase/field-crew.jpg', 'Field technicians', '现场技术人员')]
+         ('/assets/exhibitors/bauchi-ogaabs.jpg', 'Oil and Gas Academy, Alkaleri (OGAABS)', '阿尔卡莱里油气学院（OGAABS）')]
 
 RICH['bauchi-state'] = R
 IMAGES['bauchi-state'] = IMG_B
@@ -117,8 +117,7 @@ out = out.replace('<h2 data-zh="企业与项目">The company and its project</h2
 out = out.replace('provided by the company and, where noted, drawn from public records.', 'provided by the Bauchi State Government and, where noted, drawn from public records.')
 out = out.replace('本页信息由企业提供，部分来自公开记录，', '本页信息由鲍奇州政府提供，部分来自公开记录，')
 out = out.replace('not an endorsement of the company or its project by RMAFC', 'not an endorsement of the State or its projects by RMAFC')
-out = out.replace("replaced with the company's own photographs once supplied", "replaced with the State's own photographs once supplied")
-out = out.replace('企业提供实景照片后将予以替换', '州政府提供实景照片后将予以替换')
+out = _re.sub(r'(<p class="illus"[^>]*data-zh=")[^"]*(">)[^<]*(</p>)', r'\1除学院徽标外，其余为示意图片，州政府提供实景照片后将予以替换。\2Apart from the academy emblem, images are illustrative. They will be replaced with the State’s own photographs once supplied.\3', out, count=1)
 out = out.replace('"@type": "Organization"', '"@type": "GovernmentOrganization"')
 out = add_gate(out, B['slug'], COMPANY_GATE)
 open(os.path.join(OUT, B['slug'] + '.html'), 'w').write(out)
