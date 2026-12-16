@@ -401,3 +401,4 @@ for i, c in enumerate(ALL):
 exec(open(os.path.join(HERE, 'showcase.py')).read())
 exec(open(os.path.join(HERE, 'sample.py')).read())
 exec(open(os.path.join(HERE, 'exhibition.py')).read())
+exec(open(os.path.join(HERE, 'bauchi.py')).read())
