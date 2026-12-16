@@ -173,7 +173,7 @@
       <span class="mono" data-zh="峰会赞助商">Summit sponsors</span>
       <h2 data-zh="支持峰会的企业">Companies sponsoring the summit</h2>
     </div>
-    <div class="delivery">
+    <div class="delivery" style="max-width:1000px">
       <a class="dp" href="/ace-energy" style="text-decoration:none;color:inherit">
         <div class="logo"><img src="/assets/partners/ace-energy-logo.png" alt="ACE Energy Group"></div>
         <span class="role" data-zh="白金赞助商">Platinum sponsor</span>
@@ -186,12 +186,6 @@
         <h3 data-zh="鲍奇州政府">Bauchi State Government</h3>
         <p data-zh="尼日利亚北部首个商业性油气产区科尔马尼的所在州，推动阿尔卡莱里—吉加瓦—卡诺管道、科尔马尼工业园区、前沿勘探及油气学院。">Home of Kolmani, Northern Nigeria's first commercial oil and gas field, promoting the Alkaleri–Jigawa–Kano pipeline, the Kolmani Industrial Hub, frontier exploration and an oil and gas academy.</p>
       </a>
-      <div class="dp">
-        <div class="logo"><span style="display:inline-flex;align-items:center;justify-content:center;height:56px;padding:0 14px;background:#0b5d3b;color:#fff;font-weight:700;letter-spacing:.06em;font-size:20px">NUPRC</span></div>
-        <span class="role" data-zh="政府合作伙伴">Government partner</span>
-        <h3 data-zh="尼日利亚上游石油监管委员会">Nigerian Upstream Petroleum Regulatory Commission</h3>
-        <p data-zh="尼日利亚上游油气行业的监管机构，负责许可、储量报告及天然气火炬商业化计划。">The regulator of Nigeria’s upstream oil and gas sector, responsible for licensing, reserves reporting and the Nigerian Gas Flare Commercialisation Programme.</p>
-      </div>
     </div>
   </div>
 </section>
@@ -254,7 +248,9 @@
 (function(){
   /* Confirmed partners only. Add an entry once the institution has agreed in writing,
      e.g. {abbr:'OGFZA', name:'Oil and Gas Free Zones Authority', zh:'石油天然气自由区管理局', role:'Free-zone incentives desk', roleZh:'自由区激励政策咨询', url:'https://ogfza.gov.ng/', logo:'/assets/partners/ogfza.png'} */
-  var PARTNERS = [];
+  var PARTNERS = [
+    {abbr:'NUPRC', name:'Nigerian Upstream Petroleum Regulatory Commission', zh:'尼日利亚上游石油监管委员会', role:'Government partner. The upstream regulator, supporting the summit with industry engagement across licensed operators.', roleZh:'政府合作伙伴。上游监管机构，支持峰会与持证作业者的行业对接。', url:'https://www.nuprc.gov.ng/'}
+  ];
 
   var GROUPS = [
     {t:'Policy and regulation', z:'政策与监管', items:[
