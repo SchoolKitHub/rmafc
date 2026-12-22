@@ -17,16 +17,16 @@ T = dict(slug='transit-oil', name='Transit Oil Nigeria Limited', zh='Transit Oil
          ('Project area', '项目区域', 'Warri LGA, Delta State', '三角洲州瓦里地方政府区'),
          ('Planned capacity', '规划产能', 'About 6,000 barrels a day', '约每日6,000桶'),
          ('Stage', '阶段', 'Feasibility study complete', '可行性研究已完成'),
-         ('Capital sought', '融资规模', 'US$100–200 million', '1–2亿美元'),
+         ('Capital sought', '融资规模', 'US$200 million', '2亿美元'),
          ('Head office', '总部', 'Maitama, Abuja', '阿布贾迈塔马')],
   about=[('Transit Oil Nigeria Limited is an indigenous company registered under the Companies and Allied Matters Act. It began in petroleum products trading, supply and marine and land logistics, and has moved into exploration and production with the Kudo field.',
           'Transit Oil尼日利亚有限公司是一家依据《公司及相关事务法》注册的尼日利亚本土企业，最初从事石油产品贸易、供应及海陆物流业务，现凭借Kudo油田进入勘探与生产领域。'),
          ('The Nigerian Upstream Petroleum Regulatory Commission (NUPRC) granted Transit Oil Petroleum Prospecting Licence 240 over the Kudo field on 28 June 2022, under the marginal field licensing round. The field covers 19.58 km² on the continental shelf and was carved out of OML 89. The NUPRC concession register lists Transit Oil as the 100% holder, with the current licence term running to 27 June 2028.',
           '2022年6月28日，尼日利亚上游石油监管委员会（NUPRC）通过边际油田许可证招标，向Transit Oil授予Kudo油田第240号石油勘探许可证。该油田位于大陆架，面积19.58平方公里，划自OML 89区块。NUPRC特许权登记册显示Transit Oil为100%持有人，现行许可期限至2028年6月27日。'),
-         ('The company reports that its feasibility study for Kudo is complete. It plans production capacity of about 6,000 barrels a day and is seeking a joint-venture partner and US$100–200 million to take the field through development. The next regulatory steps are approval of a field development plan and conversion of the prospecting licence into a Petroleum Mining Lease.',
-          '公司表示，Kudo油田可行性研究已经完成，规划产能约为每日6,000桶，正寻求合资合作伙伴及1–2亿美元资金，推进油田开发。下一步监管程序为油田开发方案审批，以及将勘探许可证转换为石油开采租约。')],
+         ('The company reports that its feasibility study for Kudo is complete. It plans production capacity of about 6,000 barrels a day and is seeking a joint-venture partner and US$200 million to take the field through development. The next regulatory steps are approval of a field development plan and conversion of the prospecting licence into a Petroleum Mining Lease.',
+          '公司表示，Kudo油田可行性研究已经完成，规划产能约为每日6,000桶，正寻求合资合作伙伴及2亿美元资金，推进油田开发。下一步监管程序为油田开发方案审批，以及将勘探许可证转换为石油开采租约。')],
   seeking=[('A joint-venture partner to develop the Kudo field', 'Kudo油田开发的合资合作伙伴'),
-           ('US$100–200 million in equity or development finance', '1–2亿美元股权投资或开发融资'),
+           ('US$200 million in equity or development finance', '2亿美元股权投资或开发融资'),
            ('Offshore drilling and shallow-water facilities contractors', '海上钻井及浅水设施承包商'),
            ('Crude offtake and evacuation partners', '原油承购及外输合作伙伴')],
   docs=[],
@@ -34,12 +34,12 @@ T = dict(slug='transit-oil', name='Transit Oil Nigeria Limited', zh='Transit Oil
            ('Transit Oil Nigeria Ltd', 'https://www.transitoil.com.ng/')])
 
 STATUS['participant'] = ('Registered participant', '注册参会企业')
-ZHT.update({'US$100–200m': '1–2亿美元', 'PPL 240': 'PPL 240'})
+ZHT.update({'US$200m': '2亿美元', 'PPL 240': 'PPL 240'})
 RICH['transit-oil'] = dict(status='participant', order=98,
   stats=[(dict(n=6000), 'Barrels a day, planned capacity', '规划日产能（桶）'),
          (dict(n=100, suf='%'), 'Interest in PPL 240', 'PPL 240权益'),
          (dict(n=19.58, dec=2, suf=' km²'), 'Licence area', '许可区面积'),
-         (dict(t='US$100–200m'), 'Capital sought', '融资规模')],
+         (dict(t='US$200m'), 'Capital sought', '融资规模')],
   timeline=[('2022', 'NUPRC grants PPL 240 over the Kudo field to Transit Oil (28 June)', 'NUPRC向Transit Oil授予Kudo油田PPL 240（6月28日）'),
             ('2023', 'Transit Oil announces its move into exploration and production with Kudo', 'Transit Oil宣布凭借Kudo油田进入勘探与生产领域'),
             ('2025', 'First licence term ends; tenure now runs to 27 June 2028', '首个许可期届满；现行期限延至2028年6月27日'),
