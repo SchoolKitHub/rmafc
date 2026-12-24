@@ -82,7 +82,7 @@ IMG_B = [('/assets/exhibitors/bauchi-kolmani-rig.jpg', 'Bauchi and Gombe State o
 RICH['bauchi-state'] = R
 IMAGES['bauchi-state'] = IMG_B
 CHAIN['bauchi-state'] = ['upstream', 'gas', 'downstream', 'power', 'services']
-STATUS['state'] = ('State government', '州政府')
+STATUS['state'] = ('State Principal Sponsor', '州政府首席赞助商')
 ZHT.update({'1bn+ bbl': '10亿+ 桶', '500 bscf': '5,000亿', '100m+': '1亿+'})
 
 # Northern Nigeria map window, with the AJK route drawn
