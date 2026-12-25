@@ -23,6 +23,5 @@ _a = '<section>\n  <div class="wrap cols">'
 assert _a in _s
 _s = _s.replace(_a, _sec + '\n' + _a, 1)
 _s = _s.replace('</style>', '.tag.sponsor{border-color:#c99a3b;color:#f0cd86}\n' + CN_CSS, 1)
-_s = add_gate(_s, 'sinopec', COMPANY_GATE)
 open(_p, 'w').write(_s)
 print('   sinopec (sponsor page)', len(_s))
