@@ -12,6 +12,11 @@
       ],
       "destination": "https://www.rmafcinvestmentsummit2026.org/:path",
       "permanent": true
+    },
+    {
+      "source": "/sinopec-nigeria",
+      "destination": "/sinopec",
+      "permanent": true
     }
   ],
   "headers": [

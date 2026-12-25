@@ -146,14 +146,14 @@ FX = open(os.path.join(HERE, 'fx.js')).read()
 GEO = json.load(open(os.path.join(HERE, 'nigeria.json')))
 SHOW = 'exhibitors-showcase'
 
-CHAIN = {'sinopec': ['upstream', 'services'], 'asiko': ['gas'], 'ace-energy': ['upstream', 'gas', 'downstream', 'power'],
+CHAIN = {'sinopec': ['upstream', 'gas', 'services'], 'asiko': ['gas'], 'ace-energy': ['upstream', 'gas', 'downstream', 'power'],
          'hilltop-global': ['upstream', 'services'], 'alfan-gas': ['gas'], 'boj-energy': ['upstream'], 'reditto-centrale': ['downstream'],
          'seplat-energy': ['upstream', 'gas'], 'aradel-holdings': ['upstream', 'gas', 'downstream'], 'oando-energy': ['upstream', 'gas'],
          'pan-ocean': ['upstream', 'gas'], 'waltersmith': ['downstream', 'power'], 'platform-petroleum': ['upstream', 'gas'],
          'green-energy': ['upstream', 'gas'], 'sahara-power': ['power']}
 STAGES = [('upstream', 'Upstream', '上游'), ('gas', 'Gas and midstream', '天然气与中游'), ('downstream', 'Refining and petrochemicals', '炼化与石化'),
           ('power', 'Power', '电力'), ('services', 'Oilfield services', '油田服务')]
-STATUS = {'exhibitor': ('Exhibitor', '参展企业'), 'featured': ('Featured opportunity', '重点投资机会')}
+STATUS = {'exhibitor': ('Exhibitor', '参展企业'), 'featured': ('Featured opportunity', '重点投资机会'), 'sponsor': ('Summit Sponsor', '峰会赞助商')}
 
 def li(items):
     return ''.join(f'<li data-zh="{E(z)}">{E(e)}</li>' for e, z in items)
@@ -407,3 +407,4 @@ exec(open(os.path.join(HERE, 'ace_viz.py')).read())
 exec(open(os.path.join(HERE, 'cn_exhibitors.py')).read())
 exec(open(os.path.join(HERE, 'asiko_sponsor.py')).read())
 exec(open(os.path.join(HERE, 'states.py')).read())
+exec(open(os.path.join(HERE, 'sinopec_extra.py')).read())

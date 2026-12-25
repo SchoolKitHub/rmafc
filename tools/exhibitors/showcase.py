@@ -2,8 +2,8 @@
 head = TPL[:TPL.index('</style>')]
 hdr = TPL[TPL.index('<body>'):TPL.index('<div class="hero">')]
 foot = TPL[TPL.index('<section class="consultants"'):]
-n_ex = sum(1 for c in ALL if RICH[c['slug']]['status'] == 'exhibitor')
-n_ft = len(ALL) - n_ex
+n_ex = sum(1 for c in ALL if RICH[c['slug']]['status'] in ('exhibitor', 'sponsor'))
+n_ft = sum(1 for c in ALL if RICH[c['slug']]['status'] == 'featured')
 
 css = r"""
   .shero{position:relative;overflow:hidden;background:#0b1526;color:#f2f4f1;padding:64px 0 0}
@@ -28,6 +28,7 @@ css = r"""
   .card .no{position:absolute;left:0;top:0;background:#0b1526;color:#fff;font:600 13px 'IBM Plex Mono',monospace;padding:7px 10px}
   .card .badge{position:absolute;right:10px;top:10px;font:600 10px 'IBM Plex Mono',monospace;letter-spacing:.1em;text-transform:uppercase;padding:5px 8px}
   .badge.exhibitor{background:#0d7a4f;color:#fff}
+  .badge.sponsor{background:#8a6a1c;color:#fff}
   .badge.featured{background:#c99a3b;color:#1a1306}
   .card .bd{padding:18px 18px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
   .card h3{font-size:21px}
@@ -76,7 +77,7 @@ for i, c in enumerate(ALL):
 
 def cnt(pred): return sum(1 for c in ALL if pred(c))
 chips = (f'<button class="chip on" data-f="all" type="button"><span data-zh="全部">All</span><span class="ct">{len(ALL)}</span></button>'
-         f'<button class="chip" data-f="status:exhibitor" type="button"><span data-zh="参展企业">Exhibitors</span><span class="ct">{n_ex}</span></button>'
+         f'<button class="chip" data-f="status:exhibitor" type="button"><span data-zh="参展企业及赞助商">Exhibitors and sponsors</span><span class="ct">{n_ex}</span></button>'
          f'<button class="chip" data-f="status:featured" type="button"><span data-zh="重点投资机会">Featured opportunities</span><span class="ct">{n_ft}</span></button>')
 for k, e, z in STAGES:
     chips += f'<button class="chip" data-f="seg:{k}" type="button"><span data-zh="{z}">{e}</span><span class="ct">{cnt(lambda c: k in CHAIN[c["slug"]])}</span></button>'
@@ -113,7 +114,7 @@ body = f"""
     <div class="present"><a class="btn" href="/{first}" data-zh="开始浏览 →">Start the walkthrough →</a><a class="btn ghost" style="color:#f2f4f1" href="#map" data-zh="查看地图">See the map</a></div>
     <div class="counters">
       {stat_html(dict(n=len(ALL)), 'Companies', '家企业')}
-      {stat_html(dict(n=n_ex), 'Exhibitors', '参展企业')}
+      {stat_html(dict(n=n_ex), 'Exhibitors and sponsors', '参展企业及赞助商')}
       {stat_html(dict(n=n_ft), 'Featured opportunities', '重点投资机会')}
       {stat_html(dict(n=len(STAGES)), 'Value-chain segments', '价值链环节')}
     </div>
@@ -155,7 +156,7 @@ chipsEl.forEach(function(b){b.addEventListener('click',function(){
   chipsEl.forEach(function(x){x.classList.remove('on');});b.classList.add('on');
   var f=b.getAttribute('data-f'),k=f.split(':');
   document.querySelectorAll('.card').forEach(function(c){
-    var show=f==='all'||(k[0]==='status'&&c.getAttribute('data-status')===k[1])||(k[0]==='seg'&&(' '+c.getAttribute('data-seg')+' ').indexOf(' '+k[1]+' ')>-1);
+    var show=f==='all'||(k[0]==='status'&&(c.getAttribute('data-status')===k[1]||(k[1]==='exhibitor'&&c.getAttribute('data-status')==='sponsor')))||(k[0]==='seg'&&(' '+c.getAttribute('data-seg')+' ').indexOf(' '+k[1]+' ')>-1);
     c.classList.toggle('hide',!show);if(show)c.classList.add('in');
   });
 });});
