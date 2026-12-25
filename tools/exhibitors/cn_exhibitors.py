@@ -273,3 +273,96 @@ DX_SEC = f'''<section class="cnviz"><div class="wrap">
 SA['_h2'] = True
 _finish(SA, '/assets/partners/santacc-logo.png', 34, 'Images from the Santacc website (santacc.com).', '图片来自长江能科官方网站（santacc.com）。', SA_SEC)
 _finish(DX, '/assets/partners/dexin-logo.png', 64, 'Images from the Dexin website (dexintube.com).', '图片来自德新钢管官方网站（dexintube.com）。', DX_SEC)
+
+# =====================================================================
+# Cangzhou Authentic Pipe-fitting (APFF), booth A13
+# =====================================================================
+AP = dict(slug='authentic-pipe-fitting', name='Cangzhou Authentic Pipe-fitting Manufacturing Co., Ltd.', zh='沧州傲森迪克管件制造有限公司',
+  own_photos='images',
+  kicker=('Manufacturing · Industrial pipe fittings', '制造 · 工业管件'),
+  lede=('A pipe-fittings maker from Mengcun, Hebei, China\'s pipe-fittings capital, producing 10,000 tonnes a year of elbows, tees, reducers, bends and caps to ASTM, ANSI, JIS, DIN and GB standards for oil, gas, petrochemical and power projects.',
+        '来自"中国管件之乡"河北孟村的工业管件制造商，年产弯头、三通、异径管、弯管和管帽1万吨，执行ASTM、ANSI、JIS、DIN及GB标准，服务油气、石化及电力项目。'),
+  facts=[('Brand', '品牌', 'APFF', 'APFF'),
+         ('Location', '地址', 'Mengcun, Cangzhou, Hebei Province, near Tianjin Port and Beijing', '河北省沧州市孟村，毗邻天津港与北京'),
+         ('Products', '主要产品', 'Elbows, tees, reducers, bends and caps', '弯头、三通、异径管、弯管、管帽'),
+         ('Capacity', '年产能', '10,000 tonnes a year', '1万吨/年'),
+         ('Processes', '工艺', 'Pressing, medium-frequency hot pushing, heat treatment, machining', '压制、中频热推制、热处理、机加工'),
+         ('Standards', '执行标准', 'ASTM, ANSI, JIS, DIN, GB', 'ASTM、ANSI、JIS、DIN、GB'),
+         ('Testing', '检测', 'Direct-reading spectrometer; chemical analysis, non-destructive and mechanical testing', '直读光谱仪；化学成分分析、无损检测、物理性能测试'),
+         ('Approvals', '资质', 'States it has passed ADNOC supplier prequalification for its product scope', '公司表示已通过ADNOC供应商预审'),
+         ('Industries served', '应用行业', 'Petroleum, chemicals, power, shipping, construction, pharmaceuticals, paper', '石油、化工、电力、航运、建筑、制药、造纸'),
+         ('Summit booth', '峰会展位', 'A13', 'A13')],
+  about=[('Cangzhou Authentic Pipe-fitting makes the parts that join, turn and close a pipeline: elbows, tees, reducers, bends and caps. It is based in Mengcun, Hebei, the county known as China\'s pipe-fittings capital, close to Tianjin Port for export.',
+          '沧州傲森迪克管件制造有限公司生产管道连接、转向和封堵所需的管件：弯头、三通、异径管、弯管和管帽。公司位于素有"中国管件之乡"之称的河北孟村，邻近天津港，便于出口。'),
+         ('The company produces 10,000 tonnes a year using pressing, medium-frequency hot pushing, heat treatment and machining, and builds to ASTM, ANSI, JIS, DIN and GB standards. Its quality system covers chemical analysis with a direct-reading spectrometer, non-destructive testing and mechanical testing.',
+          '公司年产能1万吨，工艺涵盖压制、中频热推制、热处理和机加工，可执行ASTM、ANSI、JIS、DIN及GB标准。质检体系包括直读光谱仪化学成分分析、无损检测和物理性能测试。'),
+         ('The company states that it has passed ADNOC\'s supplier prequalification and is an approved supplier for its product scope. Its fittings are used in petroleum, chemical, power, shipping, construction, pharmaceutical and paper industries. In Nigeria it is looking for pipeline, refinery and gas-processing projects that need fittings to international standards.',
+          '公司表示已通过ADNOC供应商预审，成为相关产品范围内的合格供应商。产品应用于石油、化工、电力、航运、建筑、制药和造纸等行业。在尼日利亚，公司希望参与需要国际标准管件的管道、炼油和天然气处理项目。')],
+  seeking=[('Pipeline EPC contractors and operators', '管道EPC承包商及运营商'),
+           ('Refinery and gas-processing projects', '炼油及天然气处理项目'),
+           ('Nigerian distributors and stockists', '尼日利亚经销商及库存商'),
+           ('Local-content partners', '本地化合作伙伴')],
+  docs=[], sources=[])
+
+RICH['authentic-pipe-fitting'] = dict(status='exhibitor', order=95,
+  stats=[(dict(n=10000, suf=' t'), 'Fittings produced a year', '年产管件（吨）'),
+         (dict(n=5), 'Product families', '产品系列'),
+         (dict(n=5), 'International and national standards', '执行标准'),
+         (dict(t='A13'), 'Summit booth', '峰会展位')],
+  timeline=[], card=('Industrial pipe fittings to international standards', '国际标准工业管件'))
+IMAGES['authentic-pipe-fitting'] = [('/assets/partners/apff-logo.png', 'APFF logo', 'APFF标识')]
+CHAIN['authentic-pipe-fitting'] = ['gas', 'downstream']
+
+# --- product families, drawn ---
+def _fit(x, kind):
+    g = f'<g transform="translate({x},0)" class="ln" style="stroke:var(--accent);stroke-width:14;fill:none;stroke-linecap:butt">'
+    if kind == 'elbow':  g += '<path d="M20 120 V70 A40 40 0 0 1 60 30 H110"/>'
+    if kind == 'tee':    g += '<path d="M10 80 H120"/><path d="M65 80 V25"/>'
+    if kind == 'red':    g += '</g><g transform="translate(%d,0)" style="fill:var(--accent)"><path d="M10 58 H48 L88 70 H122 V90 H88 L48 102 H10 Z"/>' % x
+    if kind == 'bend':   g += '<path d="M10 115 Q65 10 120 115"/>'
+    if kind == 'cap':    g += '<path d="M15 80 H90"/><path d="M90 80 A22 22 0 0 0 112 80" style="stroke-width:30;stroke-linecap:round"/>'
+    return g + '</g>'
+_fams = [('elbow', 'Elbows', '弯头', 'Change direction, 45° or 90°', '改变走向'),
+         ('tee', 'Tees', '三通', 'Branch a line', '分支'),
+         ('red', 'Reducers', '异径管', 'Join two pipe sizes', '变径连接'),
+         ('bend', 'Bends', '弯管', 'Long-radius turns, e.g. for pigging', '大半径转向'),
+         ('cap', 'Caps', '管帽', 'Close a line end', '封堵管端')]
+_p = []
+for i, (k, en, zh, de, dz) in enumerate(_fams):
+    x = i * 176
+    _p.append(_fit(x + 18, k))
+    _p.append(f'<text x="{x+83}" y="158" text-anchor="middle" class="d" data-zh="{zh}">{en}</text>'
+              f'<text x="{x+83}" y="178" text-anchor="middle" class="t" data-zh="{dz}">{de}</text>')
+AP_FAM = '<svg viewBox="0 0 880 190" role="img" aria-label="Five product families: elbows, tees, reducers, bends and caps">' + ''.join(_p) + '</svg>'
+
+_flow = [('Pipe or plate in', '管材或板材进厂'), ('Pressing or hot pushing', '压制或中频热推制'), ('Heat treatment', '热处理'),
+         ('Machining and bevelling', '机加工及坡口'), ('Spectrometer, NDT and mechanical tests', '光谱、无损及力学检测'),
+         ('Marked, packed and shipped via Tianjin Port', '标识、包装，经天津港发运')]
+AP_FLOW = f'<ol class="ksteps" style="--n:{len(_flow)}">' + ''.join(
+    f'<li class="done"><span class="dot"></span><b data-zh="{z}">{e}</b><small data-zh="第{i}步">Step {i}</small></li>' for i, (e, z) in enumerate(_flow, 1)) + '</ol>'
+_std = [('ASTM', 'Materials (US)', '材料标准（美国）'), ('ANSI / ASME', 'Dimensions and ratings (US)', '尺寸与压力等级（美国）'),
+        ('JIS', 'Japan', '日本'), ('DIN', 'Germany', '德国'), ('GB', 'China', '中国')]
+AP_STD = '<div class="chips">' + ''.join(f'<span data-zh="{a} · {z}">{a} · {e}</span>' for a, e, z in _std) + '</div>'
+
+AP_USE = _hbars([('Pipelines', '输油输气管道', 100, 'acc'), ('Refineries', '炼油厂', 100, 'peer'),
+                 ('Gas processing and LNG', '天然气处理及LNG', 100, 'peer'), ('Power plants', '电厂', 100, 'base')], 100, '', '', w=0, lab=0) if False else ''
+
+AP_SEC = f'''<section class="cnviz"><div class="wrap">
+<span class="label mono" data-zh="产品与工艺">Products and process</span>
+<h2 data-zh="APFF生产的管件">What APFF makes</h2>
+<p class="kl" data-zh="每条管道、炼油装置和天然气处理厂都需要管件来转向、分支、变径和封堵。">Every pipeline, refinery unit and gas plant needs fittings to turn, branch, change size and close off. These are APFF\'s five product families.</p>
+<div class="kcard reveal"><h3 data-zh="五大产品系列">Five product families</h3><div class="kscroll">{AP_FAM}</div></div>
+<div class="kcard reveal"><h3 data-zh="从原料到发运">From raw pipe to shipment</h3>{AP_FLOW}</div>
+<div class="kgrid">
+<div class="kcard reveal"><h3 data-zh="执行标准">Standards it builds to</h3>{AP_STD}<p class="small" data-zh="公司表示已通过ADNOC供应商预审；秘书处正在核实相关证明。">The company states it has passed ADNOC supplier prequalification; the secretariat is checking the supporting documents.</p></div>
+<div class="kcard reveal"><h3 data-zh="在尼日利亚的用途">Where it fits in Nigeria</h3><div class="chips"><span data-zh="输油输气管道">Oil and gas pipelines</span><span data-zh="炼油厂">Refineries</span><span data-zh="天然气处理及LNG">Gas processing and LNG</span><span data-zh="集输站">Flow stations</span><span data-zh="电厂">Power plants</span></div><p class="small" data-zh="年产能1万吨，可为大型项目批量供货。">10,000 tonnes a year is enough to supply large projects in volume.</p></div>
+</div></div></section>'''
+
+AP['_h2'] = True
+_ap_out_slug = AP['slug']
+_finish(AP, '/assets/partners/apff-logo.png', 56, '', '', AP_SEC)
+_p = os.path.join(OUT, _ap_out_slug + '.html'); _s = open(_p).read()
+_a = _s.find('<div class="gallery">'); _b = _s.find('\n  </div>\n</div>', _a)
+assert _a > 0 and _b > _a and _b - _a < 2000, (_a, _b)
+_s = _s[:_a] + _s[_b + len('\n  </div>\n</div>'):]
+open(_p, 'w').write(_s)
