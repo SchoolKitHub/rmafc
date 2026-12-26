@@ -245,6 +245,7 @@ IMAGES2 = {
 # (animated) with optional prefix/suffix, or plain text.
 RICH = {
  'sinopec': dict(status='sponsor', seg='services', order=1,
+   gate='58b05c5bc1a637939cbb7b9ba88c596af3b71ea009c0403031b979a64686d141',  # sha256('37876536'): Sinopec's own access code (Dec 2026)
    stats=[(dict(n=5), 'Service lines in Nigeria', '在尼业务板块'), (dict(n=46), 'Countries with completed projects', '已完成项目的国家'), (dict(n=33), 'Sinopec projects in 16 African countries, 2021–25', '2021–25年中国石化在非洲16国执行项目'), (dict(n=12, pre='No. '), 'Sinopec Group, Fortune Global 500, 2026', '中国石化集团，2026年《财富》世界500强')],
    timeline=[('2003','Henan Petroleum Company Nigeria, a Sinopec unit, is incorporated in Nigeria (August)','中国石化下属河南石油尼日利亚公司在尼日利亚注册成立（8月）'),
              ('2017','Sinopec\'s Shengli Petroleum Engineering wins a two-year, US$50m contract to drill a shallow-water block off Rivers State with the Shengli-4 rig, which had drilled for Shell in Nigeria (December)','中国石化胜利石油工程公司获得为期两年、价值5,000万美元的河流州近海浅水区块钻井合同，使用此前曾为壳牌在尼作业的胜利四号钻井平台（12月）'),
