@@ -8,7 +8,7 @@
 <meta name="robots" content="noindex, nofollow">
 <link rel="canonical" href="{{URL}}">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="RMAFC Oil &amp; Gas Investment Summit 2026">
+<meta property="og:site_name" content="RMAFC Oil &amp; Gas Investment Summit">
 <meta property="og:title" content="{{NAME}} · RMAFC Oil &amp; Gas Investment Summit">
 <meta property="og:description" content="{{DESC}}">
 <meta property="og:url" content="{{URL}}">
