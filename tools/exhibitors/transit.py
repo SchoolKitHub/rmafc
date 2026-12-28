@@ -35,7 +35,8 @@ T = dict(slug='transit-oil', name='Transit Oil Nigeria Limited', zh='Transit Oil
 
 STATUS['participant'] = ('Registered participant', '注册参会企业')
 ZHT.update({'US$200m': '2亿美元', 'PPL 240': 'PPL 240'})
-RICH['transit-oil'] = dict(status='participant', order=98,
+TRANSIT_GATE = '58b05c5bc1a637939cbb7b9ba88c596af3b71ea009c0403031b979a64686d141'  # code 37876536
+RICH['transit-oil'] = dict(gate=TRANSIT_GATE, status='participant', order=98,
   stats=[(dict(n=6000), 'Barrels a day, planned capacity', '规划日产能（桶）'),
          (dict(n=100, suf='%'), 'Interest in PPL 240', 'PPL 240权益'),
          (dict(n=19.58, dec=2, suf=' km²'), 'Licence area', '许可区面积'),
@@ -153,6 +154,6 @@ anchor = '<section>\n  <div class="wrap cols">'
 assert anchor in out
 out = out.replace(anchor, KSEC + '\n' + anchor, 1)
 out = out.replace('</style>', KCSS, 1)
-out = add_gate(out, T['slug'], COMPANY_GATE)
+out = add_gate(out, T['slug'], TRANSIT_GATE)
 open(os.path.join(OUT, T['slug'] + '.html'), 'w').write(out)
 print('   transit-oil', len(out))
