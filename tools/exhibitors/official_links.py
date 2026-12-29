@@ -15,7 +15,8 @@ OFFICIAL = {
     'dexin-steel-pipe':  'http://www.dexintube.com/',
     'sinopec':           'http://ssc.sinopec.com/',
     'nipc':              'https://nipc.gov.ng/',
-    # awaiting the official address: 'ace-energy', 'authentic-pipe-fitting'
+    'ace-energy':        'https://ace-site-combined.vercel.app/#projects',
+    # awaiting the official address: 'authentic-pipe-fitting'
 }
 ADD_LOGO = {  # slug: (logo, alt, height) for pages whose hero has no logo yet
     'ace-energy': ('/assets/partners/ace-energy-logo.png', 'ACE Energy Group logo', 60),
@@ -34,7 +35,7 @@ OFF_CSS = '''<style>
 _LOGO_DIV = _re.compile(r'<div style="display:inline-block;background:#fff;padding:[^"]*margin:4px 0 16px"><img [^>]*></div>')
 
 def _host(u):
-    return _re.sub(r'^https?://(www\.)?', '', u).rstrip('/')
+    return _re.sub(r'^https?://(www\.)?', '', u).split('#')[0].rstrip('/')
 
 def _wrap(slug, html):
     url = OFFICIAL.get(slug)
