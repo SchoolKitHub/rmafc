@@ -323,7 +323,7 @@
   function card(abbr,name,nameZh,role,roleZh,url,logo){
     return '<article class="card">'+(logo?'<img src="'+esc(logo)+'" alt="" style="height:48px;width:auto;align-self:flex-start">':'')+
       (abbr?'<span class="abbr">'+esc(abbr)+'</span>':'')+'<h3>'+esc(zh?nameZh:name)+'</h3>'+(zh?'<p style="font-size:13px">'+esc(name)+'</p>':'')+
-      '<p>'+esc(zh?roleZh:role)+'</p>'+(url?'<a class="site" href="'+esc(url)+'" target="_blank" rel="noopener">'+esc(host(url))+' ↗</a>':'')+'</article>';
+      '<p>'+esc(zh?roleZh:role)+'</p>'+(url?(url.charAt(0)==='/'?'<a class="site" href="'+esc(url)+'">'+(zh?'查看机构详情 →':'How it serves participants →')+'</a>':'<a class="site" href="'+esc(url)+'" target="_blank" rel="noopener">'+esc(host(url))+' ↗</a>'):'')+'</article>';
   }
   function render(){
     document.documentElement.lang=zh?'zh-CN':'en';
