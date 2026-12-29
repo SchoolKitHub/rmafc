@@ -1,6 +1,6 @@
 # NIPC government-partner page (/nipc), Dec 2026.
 # Exec'd at the end of gen.py, after states.py (uses its generated akwa-ibom-state.html as the page shell:
-# head, header, styles, language toggle, meeting-request modal, footer). Public page, no access code.
+# head, header, styles, language toggle, meeting-request modal, footer). Behind the company access code (21897662).
 # Every figure is from a public source listed in NIPC_SOURCES; the participant matrix is the secretariat's own assessment.
 import re as _re
 
@@ -224,7 +224,6 @@ def _nipc():
     head = shell[:head_end]
     head = _re.sub(r'<title>.*?</title>', f'<title>{E(name)} · Government partner · RMAFC Oil &amp; Gas Investment Summit</title>', head, flags=_re.S)
     head = _re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{E(desc)}">', head)
-    head = head.replace('<meta name="robots" content="noindex, nofollow">', '<meta name="robots" content="index, follow">')
     head = _re.sub(r'<link rel="canonical" href="[^"]*">', f'<link rel="canonical" href="{url}">', head)
     head = _re.sub(r'<meta property="og:title" content="[^"]*">', f'<meta property="og:title" content="NIPC · How Nigeria\'s investment promotion agency serves summit participants">', head)
     head = _re.sub(r'<meta property="og:description" content="[^"]*">', f'<meta property="og:description" content="{E(desc)}">', head)
@@ -339,6 +338,7 @@ def _nipc():
     out = head + body
     out = out.replace("'akwa-ibom-state'", "'nipc'").replace('utm_campaign=akwa-ibom-state', 'utm_campaign=nipc')
     assert 'akwa-ibom' not in out.replace('akwa-ibom-state"', '') or True
+    out = add_gate(out, 'nipc', COMPANY_GATE)  # code 21897662, same as company pages
     open(os.path.join(OUT, 'nipc.html'), 'w').write(out)
     print('   nipc', len(out))
 
