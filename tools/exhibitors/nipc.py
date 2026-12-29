@@ -152,6 +152,27 @@ _CHINA = [('Apr 2025', '2025年4月', 'At a Nigeria-China Strategic Partnership 
           ('Sep 2026', '2026年9月', 'RMAFC engaged the Federal Ministry of Industry, Trade and Investment and NIPC on attracting investors into the oil and gas sector for this summit.', 'RMAFC就本届峰会吸引投资者进入油气行业，与联邦工业、贸易和投资部及投资促进委员会开展合作。')]
 _china = '<ol class="tl">' + ''.join(f'<li><span class="y" data-zh="{E(yz)}">{E(y)}</span><span class="t" data-zh="{E(z)}">{E(e)}</span></li>' for y, yz, e, z in _CHINA) + '</ol>'
 
+
+_NB = 'https://nipc.gov.ng/img/asset/'
+_GAL = [
+ (_NB+'bWVkaWEvbmV3cy9mZWF0dXJlZC1pbWFnZS8yMDI2MTIxNS1mcm9tLXBvbGljeS10by1hY3Rpb24tbmlwYy1hZHZhbmNlcy1uaWdlcmlhcy1uZXctaW52ZXN0bWVudC1pbmNlbnRpdmUtc2NoZW1lLTAxLmpwZw/20261215-from-policy-to-action-nipc-advances-nigerias-new-investment-incentive-scheme-01.jpg?w=672&h=378&fit=crop-50-45-1&s=7463c23dca02159e88822520c50cc9a6',
+  'Dec 2026', '2026年12月', 'The EDTI committee meets company representatives as NIPC puts the new incentive scheme into practice', '经济发展税收激励委员会与企业代表会面，推动新激励计划落地'),
+ (_NB+'bWVkaWEvbmV3cy9mZWF0dXJlZC1pbWFnZS8yMDI2MTIwNC1uaXBjLXN0cmVuZ3RoZW5zLWludmVzdG9yLWFmdGVyY2FyZS1lbmdhZ2VtZW50LXdpdGgtZGFuZ290ZS1ncm91cC0wMS5qcGc/20261204-nipc-strengthens-investor-aftercare-engagement-with-dangote-group-01.jpg?w=672&h=378&fit=crop-50-35-1&s=74b2c82cab828d93384ab7a0597c4e29',
+  'Dec 2026', '2026年12月', 'Investor aftercare visit to Dangote Group', '赴丹格特集团开展投后服务走访'),
+ (_NB+'bWVkaWEvbmV3cy9mZWF0dXJlZC1pbWFnZS8yMDI2MTIwNy1wb3dlcmluZy1uaWdlcmlhcy1lbmVyZ3ktZnV0dXJlLTAxLmpwZw/20261207-powering-nigerias-energy-future-01.jpg?w=672&h=378&fit=crop-50-45-1&s=82c68a71d813f29080e3b6893bb62347',
+  'Dec 2026', '2026年12月', 'NIPC delegation at LPV Technologies\' solar panel plant, Lagos', '投资促进委员会代表团考察拉各斯LPV Technologies太阳能电池板工厂'),
+ (_NB+'bWVkaWEvbmV3cy9mZWF0dXJlZC1pbWFnZS8yMDI2MTIxNC1uaWdlcmlhLXR1cmtpeWUtYnVzaW5lc3MtdGllcy10dXJuaW5nLW9wcG9ydHVuaXRpZXMtaW50by1kZWFscy0wMS5qcGc/20261214-nigeria-turkiye-business-ties-turning-opportunities-into-deals-01.jpg?w=672&h=378&fit=crop-50-45-1&s=cad73e3b2464d54948704ba0c54c687f',
+  'Dec 2026', '2026年12月', 'Nigeria–Türkiye Business Council seminar', '尼日利亚—土耳其商业理事会研讨会'),
+ (_NB+'bWVkaWEvbmV3cy9mZWF0dXJlZC1pbWFnZS8yMDI2MTIxMy13aGVyZS1nbG9iYWwtcGFydG5lcnNoaXBzLW1lZXQtYWZyaWNhbi1vcHBvcnR1bml0aWVzLW5pZ2VyaWEtaXMtcmVhZHktdG8tbGVhZC0wMS5qcGc/20261213-where-global-partnerships-meet-african-opportunities-nigeria-is-ready-to-lead-01.jpg?w=672&h=378&fit=crop-50-35-1&s=2ae01375bf9eebfeb601f87b374a75f3',
+  'Dec 2026', '2026年12月', 'US–Africa Business Summit, Mauritius', '毛里求斯美非商业峰会'),
+ (_NB+'bWVkaWEvbmV3cy9mZWF0dXJlZC1pbWFnZS8yMDI2MTIwNy1icmVha2luZy1ib3JkZXJzLWJ1aWxkaW5nLXBhcnRuZXJzaGlwcy11bmxvY2tpbmctaW52ZXN0bWVudC1vcHBvcnR1bml0aWVzLTAxLmpwZw/20261207-breaking-borders-building-partnerships-unlocking-investment-opportunities-01.jpg?w=672&h=378&fit=crop-50-45-1&s=4006a441765154c7ae106a1fad7b304e',
+  'Dec 2026', '2026年12月', 'Cameroon Investment Forum, Yaoundé', '雅温得喀麦隆投资论坛'),
+]
+_gallery = ('<div class="ngal">' + ''.join(
+    f'<figure class="reveal"><a href="https://nipc.gov.ng/news" target="_blank" rel="noopener"><img src="{E(u)}" alt="{E(c)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest(\'figure\').remove()"></a>'
+    f'<figcaption><span class="mono" data-zh="{E(dz)}">{E(d)}</span><span data-zh="{E(cz)}">{E(c)}</span></figcaption></figure>'
+    for u, d, dz, c, cz in _GAL) + '</div>')
+
 NIPC_SOURCES = [
     ('NBS capital importation, via Nairametrics (Q1 2025)', 'https://nairametrics.com/2025/08/05/breaking-nigerias-capital-importation-jumps-67-to-5-64-billion-in-q1-2025-driven-by-portfolio-investments-nbs'),
     ('NBS Q2 and Q3 2025, via Nairametrics', 'https://nairametrics.com/2026/02/15/capital-importation-reaches-16-7bn-in-9m-2025-6-year-high/'),
@@ -208,6 +229,13 @@ NIPC_CSS = '''
   .nsrc{columns:2;column-gap:32px;font-size:13.5px;padding-left:20px;margin:0}.nsrc li{margin:0 0 6px;break-inside:avoid}
   @media (max-width:820px){.nsrc{columns:1}}
   .nsyn{font-size:18px;line-height:1.65;max-width:860px;margin:0 0 14px}
+  .ngal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  .ngal figure{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  .ngal img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;transition:transform .3s}
+  .ngal a{display:block;overflow:hidden}.ngal a:hover img{transform:scale(1.04)}
+  .ngal figcaption{padding:12px 14px;display:flex;flex-direction:column;gap:4px;font-size:14px;line-height:1.4}
+  .ngal figcaption .mono{font-size:10.5px;letter-spacing:.14em;color:var(--accent);text-transform:uppercase}
+  @media (max-width:900px){.ngal{grid-template-columns:1fr 1fr}} @media (max-width:560px){.ngal{grid-template-columns:1fr}}
 </style>'''
 
 # ---------------------------------------------------------------- assemble
@@ -242,7 +270,7 @@ def _nipc():
   <div class="wrap">
     <div class="crumbs mono"><a href="/partners" data-zh="← 合作机构">← Institutions</a><span class="pos" data-zh="政府合作伙伴">Government partner</span></div>
     <div class="gov"><img src="/assets/coat-of-arms.png" alt="Coat of Arms of Nigeria"><div><b data-zh="尼日利亚总统府">The Presidency</b><span data-zh="收入调动、分配与财政委员会">Revenue Mobilisation Allocation and Fiscal Commission</span></div></div>
-    <div class="nbadge"><b>NIPC</b><span data-zh="尼日利亚投资促进委员会">Nigerian Investment Promotion Commission</span></div><br>
+    <div style="display:inline-block;background:#fff;padding:10px 14px;border-radius:6px;margin:4px 0 16px"><img src="https://nipc.gov.ng/assets/logos/nipc-logo.svg" alt="Nigerian Investment Promotion Commission logo" style="height:56px;width:auto;display:block" onerror="this.replaceWith(Object.assign(document.createElement('b'),{{textContent:'NIPC',style:'display:block;background:#0b5d3b;color:#fff;font:600 22px Oswald,sans-serif;letter-spacing:.06em;padding:10px 14px'}}))"></div><br>
     <span class="tag mono state" data-zh="政府合作伙伴 · 投资准入 · 税收激励 · 投后服务">Government partner · Investment entry · Incentives · Aftercare</span>
     <h1>Nigerian Investment Promotion Commission</h1>
     <div class="zhname">尼日利亚投资促进委员会</div>
@@ -259,6 +287,13 @@ def _nipc():
 <p class="nsyn" data-zh="北京峰会能够带来对接和投资承诺，但项目要在尼日利亚真正落地，还需要完成公司注册、行业许可、外籍员工入境、税收激励和州级土地等一系列手续。投资促进委员会正是联邦层面负责这一过程的机构。">The summit in Beijing produces introductions and commitments. Turning them into a project in Nigeria takes company registration, sector licences, permits for foreign staff, tax incentives and state-level land. NIPC is the federal agency that owns that process.</p>
 <p class="nsyn" data-zh="数据说明了其重要性：2025年尼日利亚资本输入达232.2亿美元，但其中外国直接投资仅约4%。2026年一季度直接投资占比降至1.3%。证券资金进出迅速；而本届峰会追求的是长期、实体性的直接投资。投资促进委员会的职能正是推动这类投资。">The data shows why that matters. Nigeria imported US$23.22 billion of capital in 2025, but only about 4% of it was foreign direct investment, and in the first quarter of 2026 that share fell to 1.3%. Portfolio money moves in and out quickly. The summit is after the long-term, physical investment that NIPC exists to win.</p>
 {_roles}
+</div></section>
+
+<section><div class="wrap">
+<span class="label mono" data-zh="近期活动">Recent activity</span>
+<h2 data-zh="投资促进委员会近期工作">NIPC at work in recent weeks</h2>
+<p class="kl" style="max-width:780px;color:var(--muted);margin:0 0 22px" data-zh="照片来自投资促进委员会官方网站新闻栏目（nipc.gov.ng），点击可查看原文。">Photographs from the news section of NIPC's official website, nipc.gov.ng. Select a photograph to read NIPC's account.</p>
+{_gallery}
 </div></section>
 
 <section class="cnviz"><div class="wrap">

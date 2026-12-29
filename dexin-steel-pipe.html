@@ -292,7 +292,16 @@
   #gate.shake form{animation:gs .35s}
   @keyframes gs{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
 </style>
-</head>
+<style>
+  .offlogo{display:inline-flex;align-items:center;gap:12px;flex-wrap:wrap;text-decoration:none;color:inherit;margin:4px 0 16px}
+  .offlogo>div{margin:0!important;transition:transform .15s,box-shadow .15s}
+  .offlogo:hover>div{transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.25)}
+  .offarr{display:inline-flex;align-items:center;gap:6px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+          color:#fff;border:1px solid rgba(255,255,255,.55);border-radius:999px;padding:6px 12px;background:rgba(255,255,255,.08)}
+  .offarr i{font-style:normal;font-size:15px;line-height:1;transition:transform .15s}
+  .offlogo:hover .offarr{background:#fff;color:#0f1a2e}.offlogo:hover .offarr i{transform:translate(2px,-2px)}
+  .offarr small{font-size:10px;letter-spacing:.04em;text-transform:none;opacity:.8}
+</style></head>
 <body>
 <div id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-t">
   <div class="gi">
@@ -340,7 +349,7 @@
   <div class="wrap">
     <div class="crumbs mono"><a href="/exhibitors-showcase" data-zh="← 企业展示">← Company showcase</a><span class="pos" data-zh="参展企业">Exhibitor</span></div>
     <div class="gov"><img src="/assets/coat-of-arms.png" alt="Coat of Arms of Nigeria"><div><b data-zh="尼日利亚总统府">The Presidency</b><span data-zh="收入调动、分配与财政委员会">Revenue Mobilisation Allocation and Fiscal Commission</span></div></div>
-    <div style="display:inline-block;background:#fff;padding:10px 14px;border-radius:6px;margin:4px 0 16px"><img src="/assets/partners/dexin-logo.png" alt="Dexin Steel Pipe (China) Co., Ltd. logo" style="height:64px;width:auto;display:block"></div><br><span class="tag mono exhibitor" data-zh="参展企业 · 制造 · 无缝钢管及管线管；莱基自贸区工厂建设中">Exhibitor · Manufacturing · Seamless and line pipe; plant under way in Lekki Free Zone</span>
+    <a class="offlogo" href="http://www.dexintube.com/" target="_blank" rel="noopener" title="Official website: dexintube.com" aria-label="Official website (opens in a new tab)"><div style="display:inline-block;background:#fff;padding:10px 14px;border-radius:6px;margin:4px 0 16px"><img src="/assets/partners/dexin-logo.png" alt="Dexin Steel Pipe (China) Co., Ltd. logo" style="height:64px;width:auto;display:block"></div><span class="offarr" data-zh="官方网站 <i>↗</i> <small>dexintube.com</small>">Official website <i>↗</i> <small>dexintube.com</small></span></a><br><span class="tag mono exhibitor" data-zh="参展企业 · 制造 · 无缝钢管及管线管；莱基自贸区工厂建设中">Exhibitor · Manufacturing · Seamless and line pipe; plant under way in Lekki Free Zone</span>
     <h1>Dexin Steel Pipe (China) Co., Ltd.</h1>
     <div class="zhname">德新钢管（中国）有限公司</div>
     <p class="lede" data-zh="一家来自无锡的大口径无缝钢管制造商，已向尼日利亚国家石油公司交付4.2万吨高强度管线管，并于2026年10月在拉各斯莱基自贸区为年产50万吨的钢管工厂奠基。">A Wuxi maker of large-diameter seamless steel pipe that has delivered 42,000 tonnes of high-strength line pipe to NNPC and broke ground in October 2026 on a 500,000-tonne-a-year pipe plant in the Lekki Free Zone, Lagos.</p>

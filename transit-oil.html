@@ -285,7 +285,16 @@
   #gate.shake form{animation:gs .35s}
   @keyframes gs{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
 </style>
-</head>
+<style>
+  .offlogo{display:inline-flex;align-items:center;gap:12px;flex-wrap:wrap;text-decoration:none;color:inherit;margin:4px 0 16px}
+  .offlogo>div{margin:0!important;transition:transform .15s,box-shadow .15s}
+  .offlogo:hover>div{transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.25)}
+  .offarr{display:inline-flex;align-items:center;gap:6px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+          color:#fff;border:1px solid rgba(255,255,255,.55);border-radius:999px;padding:6px 12px;background:rgba(255,255,255,.08)}
+  .offarr i{font-style:normal;font-size:15px;line-height:1;transition:transform .15s}
+  .offlogo:hover .offarr{background:#fff;color:#0f1a2e}.offlogo:hover .offarr i{transform:translate(2px,-2px)}
+  .offarr small{font-size:10px;letter-spacing:.04em;text-transform:none;opacity:.8}
+</style></head>
 <body>
 <div id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-t">
   <div class="gi">
@@ -333,7 +342,7 @@
   <div class="wrap">
     <div class="crumbs mono"><a href="/exhibitors-showcase" data-zh="← 企业展示">← Company showcase</a><span class="pos" data-zh="注册参会企业">Registered participant</span></div>
     <div class="gov"><img src="/assets/coat-of-arms.png" alt="Coat of Arms of Nigeria"><div><b data-zh="尼日利亚总统府">The Presidency</b><span data-zh="收入调动、分配与财政委员会">Revenue Mobilisation Allocation and Fiscal Commission</span></div></div>
-    <div style="display:inline-block;background:#fff;padding:10px 14px;border-radius:6px;margin:4px 0 16px"><img src="/assets/partners/transit-oil-logo.png" alt="Transit Oil Nigeria Limited logo" style="height:56px;width:auto;display:block"></div><br><span class="tag mono participant" data-zh="注册参会企业 · 上游 · 浅水边际油田">Registered participant · Upstream · Shallow-water marginal field</span>
+    <a class="offlogo" href="https://www.transitoil.com.ng/" target="_blank" rel="noopener" title="Official website: transitoil.com.ng" aria-label="Official website (opens in a new tab)"><div style="display:inline-block;background:#fff;padding:10px 14px;border-radius:6px;margin:4px 0 16px"><img src="/assets/partners/transit-oil-logo.png" alt="Transit Oil Nigeria Limited logo" style="height:56px;width:auto;display:block"></div><span class="offarr" data-zh="官方网站 <i>↗</i> <small>transitoil.com.ng</small>">Official website <i>↗</i> <small>transitoil.com.ng</small></span></a><br><span class="tag mono participant" data-zh="注册参会企业 · 上游 · 浅水边际油田">Registered participant · Upstream · Shallow-water marginal field</span>
     <h1>Transit Oil Nigeria Limited</h1>
     <div class="zhname">Transit Oil尼日利亚有限公司</div>
     <p class="lede" data-zh="一家尼日利亚本土石油公司，100%持有从OML 89区块划出的浅水边际油田Kudo，现寻求合资合作伙伴，将其开发至日产约6,000桶。">An indigenous Nigerian oil company holding 100% of the Kudo field, a shallow-water marginal field carved out of OML 89, and seeking a joint-venture partner to develop it to about 6,000 barrels a day.</p>

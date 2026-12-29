@@ -292,7 +292,16 @@
   #gate.shake form{animation:gs .35s}
   @keyframes gs{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
 </style>
-</head>
+<style>
+  .offlogo{display:inline-flex;align-items:center;gap:12px;flex-wrap:wrap;text-decoration:none;color:inherit;margin:4px 0 16px}
+  .offlogo>div{margin:0!important;transition:transform .15s,box-shadow .15s}
+  .offlogo:hover>div{transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.25)}
+  .offarr{display:inline-flex;align-items:center;gap:6px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+          color:#fff;border:1px solid rgba(255,255,255,.55);border-radius:999px;padding:6px 12px;background:rgba(255,255,255,.08)}
+  .offarr i{font-style:normal;font-size:15px;line-height:1;transition:transform .15s}
+  .offlogo:hover .offarr{background:#fff;color:#0f1a2e}.offlogo:hover .offarr i{transform:translate(2px,-2px)}
+  .offarr small{font-size:10px;letter-spacing:.04em;text-transform:none;opacity:.8}
+</style></head>
 <body>
 <div id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-t">
   <div class="gi">
@@ -340,7 +349,7 @@
   <div class="wrap">
     <div class="crumbs mono"><a href="/partners" data-zh="← 合作机构">← Institutions</a><span class="pos" data-zh="州政府">State government</span></div>
     <div class="gov"><img src="/assets/coat-of-arms.png" alt="Coat of Arms of Nigeria"><div><b data-zh="尼日利亚总统府">The Presidency</b><span data-zh="收入调动、分配与财政委员会">Revenue Mobilisation Allocation and Fiscal Commission</span></div></div>
-    <div style="display:inline-block;background:#fff;padding:8px 10px;border-radius:6px;margin:4px 0 16px"><img src="/assets/partners/akwa-ibom-logo.png" alt="Akwa Ibom State Government seal" style="height:96px;width:auto;display:block"></div><br><span class="tag mono state" data-zh="州政府首席赞助商 · 伊博姆深水港 · 伊博姆工业城 · 利伯蒂自由区 · 天然气工业">State Principal Sponsor · Ibom Deep Seaport · Ibom Industrial City · Liberty Free Zone · gas industry</span>
+    <a class="offlogo" href="https://akwaibomstate.gov.ng/" target="_blank" rel="noopener" title="Official website: akwaibomstate.gov.ng" aria-label="Official website (opens in a new tab)"><div style="display:inline-block;background:#fff;padding:8px 10px;border-radius:6px;margin:4px 0 16px"><img src="/assets/partners/akwa-ibom-logo.png" alt="Akwa Ibom State Government seal" style="height:96px;width:auto;display:block"></div><span class="offarr" data-zh="官方网站 <i>↗</i> <small>akwaibomstate.gov.ng</small>">Official website <i>↗</i> <small>akwaibomstate.gov.ng</small></span></a><br><span class="tag mono state" data-zh="州政府首席赞助商 · 伊博姆深水港 · 伊博姆工业城 · 利伯蒂自由区 · 天然气工业">State Principal Sponsor · Ibom Deep Seaport · Ibom Industrial City · Liberty Free Zone · gas industry</span>
     <h1>Akwa Ibom State Government</h1>
     <div class="zhname">尼日利亚阿夸伊博姆州政府</div>
     <p class="lede" data-zh="尼日利亚第二大产油州，也是其海上油气产业的岸上基地。阿夸伊博姆州携以伊博姆深水港和伊博姆工业城为核心的港口与产业平台、利伯蒂油气自由区，以及伊科特阿巴西和东奥博洛的天然气化工产业赴京推介。">Nigeria&#x27;s second-largest oil-producing state and the shore base of its offshore industry. Akwa Ibom brings to Beijing a port and industry platform built around the Ibom Deep Seaport and Ibom Industrial City, the Liberty Oil and Gas Free Zone, and gas-based industry at Ikot Abasi and Eastern Obolo.</p>

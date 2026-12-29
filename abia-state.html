@@ -292,7 +292,16 @@
   #gate.shake form{animation:gs .35s}
   @keyframes gs{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
 </style>
-</head>
+<style>
+  .offlogo{display:inline-flex;align-items:center;gap:12px;flex-wrap:wrap;text-decoration:none;color:inherit;margin:4px 0 16px}
+  .offlogo>div{margin:0!important;transition:transform .15s,box-shadow .15s}
+  .offlogo:hover>div{transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.25)}
+  .offarr{display:inline-flex;align-items:center;gap:6px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+          color:#fff;border:1px solid rgba(255,255,255,.55);border-radius:999px;padding:6px 12px;background:rgba(255,255,255,.08)}
+  .offarr i{font-style:normal;font-size:15px;line-height:1;transition:transform .15s}
+  .offlogo:hover .offarr{background:#fff;color:#0f1a2e}.offlogo:hover .offarr i{transform:translate(2px,-2px)}
+  .offarr small{font-size:10px;letter-spacing:.04em;text-transform:none;opacity:.8}
+</style></head>
 <body>
 <div id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-t">
   <div class="gi">
@@ -340,7 +349,7 @@
   <div class="wrap">
     <div class="crumbs mono"><a href="/partners" data-zh="← 合作机构">← Institutions</a><span class="pos" data-zh="州政府">State government</span></div>
     <div class="gov"><img src="/assets/coat-of-arms.png" alt="Coat of Arms of Nigeria"><div><b data-zh="尼日利亚总统府">The Presidency</b><span data-zh="收入调动、分配与财政委员会">Revenue Mobilisation Allocation and Fiscal Commission</span></div></div>
-    <div style="display:inline-block;background:#fff;padding:8px 10px;border-radius:6px;margin:4px 0 16px"><img src="/assets/partners/abia-logo.png" alt="Abia State Government seal" style="height:96px;width:auto;display:block"></div><br><span class="tag mono state" data-zh="州政府首席赞助商 · 奥瓦扎天然气 · 阿比亚工业创新园 · 模块化炼油 · 油井复产">State Principal Sponsor · Owaza gas · Abia Industrial Innovation Park · modular refining · well re-entry</span>
+    <a class="offlogo" href="https://abiastate.gov.ng/" target="_blank" rel="noopener" title="Official website: abiastate.gov.ng" aria-label="Official website (opens in a new tab)"><div style="display:inline-block;background:#fff;padding:8px 10px;border-radius:6px;margin:4px 0 16px"><img src="/assets/partners/abia-logo.png" alt="Abia State Government seal" style="height:96px;width:auto;display:block"></div><span class="offarr" data-zh="官方网站 <i>↗</i> <small>abiastate.gov.ng</small>">Official website <i>↗</i> <small>abiastate.gov.ng</small></span></a><br><span class="tag mono state" data-zh="州政府首席赞助商 · 奥瓦扎天然气 · 阿比亚工业创新园 · 模块化炼油 · 油井复产">State Principal Sponsor · Owaza gas · Abia Industrial Innovation Park · modular refining · well re-entry</span>
     <h1>Abia State Government</h1>
     <div class="zhname">尼日利亚阿比亚州政府</div>
     <p class="lede" data-zh="位于尼日利亚东南部的油气生产州，地处哈科特港与制造业城市阿巴之间。阿比亚州携奥瓦扎天然气动力工业园、日产1万桶的模块化炼油厂、天然气利用项目及封存油井复产计划赴京推介。">An oil and gas producing state in South-East Nigeria, between Port Harcourt and the manufacturing city of Aba. Abia brings to Beijing a gas-powered industrial park at Owaza, a 10,000 barrel-a-day modular refinery, gas utilisation projects and a programme to bring capped oil wells back into production.</p>
