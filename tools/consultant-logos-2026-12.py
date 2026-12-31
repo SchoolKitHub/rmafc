@@ -1,3 +1,4 @@
+# SUPERSEDED (31 Dec 2026): the home consultants band is TopCo only, linked to topcoevents.com; Jayz appears under "Created by" in the footer. Do not rerun.
 # Puts both summit consultants (Jayz Consult, Topco) in prominent bands:
 #  - home: a band directly under the hero
 #  - every SPA page: a band right above the footer (replaces the small footer strip)
