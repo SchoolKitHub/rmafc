@@ -16,6 +16,10 @@ OFFICIAL = {
     'sinopec':           'http://ssc.sinopec.com/',
     'nipc':              'https://nipc.gov.ng/',
     'ace-energy':        'https://ace-site-combined.vercel.app/#projects',
+    'nuprc':             'https://www.nuprc.gov.ng/',
+    'nmdpra':            'https://www.nmdpra.gov.ng/',
+    'ncdmb':             'https://ncdmb.gov.ng/',
+    'ogfza':             'https://ogfza.gov.ng/',
     # awaiting the official address: 'authentic-pipe-fitting'
 }
 ADD_LOGO = {  # slug: (logo, alt, height) for pages whose hero has no logo yet
@@ -32,7 +36,7 @@ OFF_CSS = '''<style>
   .offlogo:hover .offarr{background:#fff;color:#0f1a2e}.offlogo:hover .offarr i{transform:translate(2px,-2px)}
   .offarr small{font-size:10px;letter-spacing:.04em;text-transform:none;opacity:.8}
 </style>'''
-_LOGO_DIV = _re.compile(r'<div style="display:inline-block;background:#fff;padding:[^"]*margin:4px 0 16px"><img [^>]*></div>')
+_LOGO_DIV = _re.compile(r'<div style="display:inline-block;background:#fff;padding:[^"]*margin:4px 0 16px">(?:<img [^>]*>|<b [^>]*>[^<]*</b>)</div>')
 
 def _host(u):
     return _re.sub(r'^https?://(www\.)?', '', u).split('#')[0].rstrip('/')
